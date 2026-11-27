@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" role="img" aria-labelledby="title desc">
+  <title id="title">Kinova Gen3: eslabones y ejes articulares paralelos a X, Y o Z</title>
+  <desc id="desc">Vista axonométrica esquemática del Kinova Gen3. Los eslabones se representan como líneas finas paralelas a los ejes globales. Los cilindros muestran los joints y las líneas discontinuas, sus ejes de giro, paralelos a X, Y o Z.</desc>
+  <defs>
+    <marker id="ax" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d1495b"/></marker>
+    <marker id="ay" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2a9d8f"/></marker>
+    <marker id="az" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2878b5"/></marker>
+    <marker id="turn" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#e28724"/></marker>
+    <style>
+      .title{font:700 27px sans-serif;fill:#172b3a}.subtitle{font:15px sans-serif;fill:#546978}.small{font:13px sans-serif;fill:#596e7c}
+      .link{fill:none;stroke:#263f50;stroke-width:2.8;stroke-linecap:round}.axis-x{stroke:#d1495b;stroke-width:2.2;stroke-dasharray:6 5}.axis-y{stroke:#2a9d8f;stroke-width:2.2;stroke-dasharray:6 5}.axis-z{stroke:#2878b5;stroke-width:2.2;stroke-dasharray:6 5}
+      .cyl{fill:#dce7ed;fill-opacity:.9;stroke:#24495e;stroke-width:2}.cyl6{fill:#dce7ed;fill-opacity:.82;stroke:#2878b5;stroke-width:2.4}.cyl7{fill:#e0f2ef;fill-opacity:.82;stroke:#2a9d8f;stroke-width:2.4}.cap{fill:#f5f9fb;stroke:#24495e;stroke-width:2}.rot{fill:none;stroke:#e28724;stroke-width:2.4;marker-end:url(#turn)}
+      .tag{font:700 13px sans-serif;fill:#213746}.panel{fill:#f5f8fa;stroke:#d5e0e6;stroke-width:1.5}.head{font:700 17px sans-serif;fill:#213746}.row{font:14px sans-serif;fill:#263f50}
+    </style>
+  </defs>
+  <rect width="1120" height="760" fill="#fff"/>
+  <text x="38" y="42" class="title">Kinova Gen3 · cadena cinemática</text>
+  <text x="38" y="68" class="subtitle">q = (0°, 90°, 0°, 90°, 0°, 90°, 0°) · todos los tramos son ∥ X, Y o Z</text>
+
+  <!-- Triedro global de referencia común a los tres robots. -->
+  <g fill="none" stroke-width="3">
+    <line x1="108" y1="205" x2="153" y2="231" stroke="#d1495b" marker-end="url(#ax)"/>
+    <line x1="108" y1="205" x2="63" y2="231" stroke="#2a9d8f" marker-end="url(#ay)"/>
+    <line x1="108" y1="205" x2="108" y2="150" stroke="#2878b5" marker-end="url(#az)"/>
+  </g>
+  <text x="160" y="239" class="tag" fill="#d1495b">X</text><text x="45" y="239" class="tag" fill="#2a9d8f">Y</text><text x="116" y="151" class="tag" fill="#2878b5">Z</text>
+
+  <!-- Cadena en postura seleccionada: L1∥Z, L2∥Y, L3∥X, L4∥Y, L5∥Z y L7∥X. -->
+  <ellipse cx="250" cy="520" rx="30" ry="10" fill="#eef3f6" stroke="#536d7b" stroke-width="2"/>
+  <path d="M250 520 L250 406 L265.6 397 L411.3 481.2 L426.9 472.2 L426.9 597.9 L368.9 564.4" class="link"/>
+  <text x="211" y="557" class="small">base</text>
+
+  <!-- Joints cilíndricos. En J6/J7 los cuerpos comparten origen y se distinguen por color. -->
+  <g transform="translate(250 520)"><rect x="-8" y="-14" width="16" height="28" class="cyl"/><ellipse cx="0" cy="-14" rx="8" ry="4" class="cap"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl"/></g>
+  <g transform="translate(250 406) rotate(60)"><rect x="-8" y="-14" width="16" height="28" class="cyl"/><ellipse cx="0" cy="-14" rx="8" ry="4" class="cap"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl"/></g>
+  <g transform="translate(265.6 397) rotate(-60)"><rect x="-8" y="-14" width="16" height="28" class="cyl"/><ellipse cx="0" cy="-14" rx="8" ry="4" class="cap"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl"/></g>
+  <g transform="translate(411.3 481.2) rotate(60)"><rect x="-8" y="-14" width="16" height="28" class="cyl"/><ellipse cx="0" cy="-14" rx="8" ry="4" class="cap"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl"/></g>
+  <g transform="translate(426.9 472.2)"><rect x="-8" y="-14" width="16" height="28" class="cyl"/><ellipse cx="0" cy="-14" rx="8" ry="4" class="cap"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl"/></g>
+  <g transform="translate(426.9 597.9) rotate(60)"><rect x="-8" y="-14" width="16" height="28" class="cyl6"/><ellipse cx="0" cy="-14" rx="8" ry="4" fill="#eef5fb" stroke="#2878b5" stroke-width="2"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl6"/></g>
+  <g transform="translate(426.9 597.9) rotate(-60)"><rect x="-8" y="-14" width="16" height="28" class="cyl7"/><ellipse cx="0" cy="-14" rx="8" ry="4" fill="#e0f2ef" stroke="#2a9d8f" stroke-width="2"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl7"/></g>
+
+  <!-- Ejes discontinuos: cada uno pasa por su cilindro y sigue una dirección del triedro. -->
+  <line x1="250" y1="470" x2="250" y2="570" class="axis-z"/>
+  <line x1="201.3" y1="434.2" x2="298.7" y2="377.8" class="axis-y"/>
+  <line x1="216.9" y1="369" x2="314.3" y2="425" class="axis-x"/>
+  <line x1="362.6" y1="509.4" x2="460" y2="453" class="axis-y"/>
+  <line x1="426.9" y1="422.2" x2="426.9" y2="522.2" class="axis-z"/>
+  <line x1="377.6" y1="626.2" x2="474.9" y2="569.6" class="axis-y"/>
+  <line x1="377.6" y1="569.6" x2="474.9" y2="626.2" class="axis-x"/>
+
+  <!-- Flechas curvas identifican giro; J6 y J7 comparten centro pero sus ejes son perpendiculares. -->
+  <path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(250 520)" class="rot"/><text x="207" y="495" class="tag">J1</text>
+  <path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(250 406) rotate(60)" class="rot"/><text x="207" y="365" class="tag">J2</text>
+  <path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(265.6 397) rotate(-60)" class="rot"/><text x="268" y="353" class="tag">J3</text>
+  <path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(411.3 481.2) rotate(60)" class="rot"/><text x="373" y="444" class="tag">J4</text>
+  <path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(426.9 472.2)" class="rot"/><text x="445" y="444" class="tag">J5</text>
+  <path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(426.9 597.9) rotate(60)" class="rot"/>
+  <path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(426.9 597.9) rotate(-60)" class="rot"/>
+  <text x="454" y="642" class="tag" fill="#2878b5">J6</text><text x="387" y="642" class="tag" fill="#2a9d8f">J7</text>
+  <text x="454" y="559" class="small">J6 ⟂ J7</text>
+
+  <!-- Etiquetas de eslabón. -->
+  <g><rect x="263" y="455" width="40" height="22" rx="11" fill="#fff" stroke="#ccd8df"/><text x="273" y="470" class="tag">L1</text></g>
+  <g><rect x="190" y="412" width="40" height="22" rx="11" fill="#fff" stroke="#ccd8df"/><text x="200" y="427" class="tag">L2</text></g>
+  <g><rect x="329" y="390" width="40" height="22" rx="11" fill="#fff" stroke="#ccd8df"/><text x="339" y="405" class="tag">L3</text></g>
+  <g><rect x="459" y="472" width="40" height="22" rx="11" fill="#fff" stroke="#ccd8df"/><text x="469" y="487" class="tag">L4</text></g>
+  <g><rect x="453" y="532" width="40" height="22" rx="11" fill="#fff" stroke="#ccd8df"/><text x="463" y="547" class="tag">L5</text></g>
+  <g><rect x="325" y="548" width="40" height="22" rx="11" fill="#fff" stroke="#ccd8df"/><text x="335" y="563" class="tag">L7</text></g>
+
+  <rect x="650" y="122" width="430" height="490" rx="12" class="panel"/>
+  <text x="680" y="161" class="head">Distancias nominales entre ejes</text>
+  <text x="680" y="204" class="row">L1 · J1 → J2 · paralelo a Z</text><text x="1045" y="204" text-anchor="end" class="row">284,8 mm</text><line x1="680" y1="217" x2="1050" y2="217" stroke="#d5e0e6"/>
+  <text x="680" y="250" class="row">L2 · J2 → J3 · paralelo a Y</text><text x="1045" y="250" text-anchor="end" class="row">11,8 mm</text><line x1="680" y1="263" x2="1050" y2="263" stroke="#d5e0e6"/>
+  <text x="680" y="296" class="row">L3 · J3 → J4 · paralelo a X</text><text x="1045" y="296" text-anchor="end" class="row">420,8 mm</text><line x1="680" y1="309" x2="1050" y2="309" stroke="#d5e0e6"/>
+  <text x="680" y="342" class="row">L4 · J4 → J5 · paralelo a Y</text><text x="1045" y="342" text-anchor="end" class="row">12,8 mm</text><line x1="680" y1="355" x2="1050" y2="355" stroke="#d5e0e6"/>
+  <text x="680" y="388" class="row">L5 · J5 → J6 · paralelo a Z</text><text x="1045" y="388" text-anchor="end" class="row">314,3 mm</text><line x1="680" y1="401" x2="1050" y2="401" stroke="#d5e0e6"/>
+  <text x="680" y="434" class="row">L6 · J6 → J7 · ejes coincidentes</text><text x="1045" y="434" text-anchor="end" class="row">0 mm</text><line x1="680" y1="447" x2="1050" y2="447" stroke="#d5e0e6"/>
+  <text x="680" y="480" class="row">L7 · J7 → interfaz · paralelo a X</text><text x="1045" y="480" text-anchor="end" class="row">167,4 mm</text>
+  <text x="680" y="530" class="small">Rojo: X · verde: Y · azul: Z. Líneas oscuras: eslabones.</text>
+  <text x="680" y="552" class="small">Los ejes J6 y J7 comparten origen y son perpendiculares.</text>
+  <text x="680" y="574" class="small">Las cotas son distancias entre ejes articulares.</text>
+
+  <text x="38" y="735" class="small">Croquis esquemático, no a escala: L2 y L4 se amplían para distinguirlos; sus cotas numéricas son nominales.</text>
+</svg>

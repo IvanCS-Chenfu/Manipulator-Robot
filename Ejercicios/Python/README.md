@@ -1,0 +1,37 @@
+# Diagramas del MCD con DH
+
+Este ejemplo genera los seis esquemas 3D de los marcos asignados con las convenciones DH clásica (DH1) y modificada (DH2), para tres robots. En el repositorio de GitHub, las figuras se exportan como PNG a `Figuras/2-MCD` (en este workspace, `repo/Figuras/2-MCD`). Los croquis isométricos que combinan geometría y joints son SVG vectoriales preparados por separado, sin generarlos con Python. Las dos figuras generales de parámetros DH también están en esa carpeta, descargadas de Wikimedia Commons con sus atribuciones y licencias; tampoco las genera este programa.
+
+## Requisitos y ejecución
+
+- Python 3.10 o posterior.
+- NumPy 1.23 o posterior.
+- Matplotlib 3.6 o posterior.
+
+Desde la carpeta `repo/Ejercicios/Python`:
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 mcd_frames.py
+```
+
+El comando predeterminado genera las figuras de los tres robots y las dos convenciones. Para elegir un robot o un método:
+
+```bash
+python3 mcd_frames.py --robot ur5e --metodo dh1
+python3 mcd_frames.py --robot gen3 --metodo dh2
+```
+
+Robots disponibles: `scara`, `ur5e` y `gen3`. Métodos: `dh1` y `dh2`.
+
+## Datos y límites del esquema
+
+El programa contiene parámetros nominales explícitos y no abre ni interpreta archivos URDF. Los datos del UR5e proceden de la tabla cinemática publicada por Universal Robots; los del Gen3, de la tabla de DH clásica para la muñeca esférica de 7 DoF de su guía de usuario. El SCARA RRP es el modelo didáctico definido en este proyecto, con dos eslabones de 250 mm. La vista DH2 asigna los marcos modificados a las mismas líneas articulares mediante normales comunes.
+
+Las vistas son esquemas de ejes y longitudes cinemáticas. No representan la carcasa, las dimensiones exteriores ni la calibración particular de una unidad física. Se usa la postura nominal `q = 0`. En el SCARA, el recorrido prismático positivo baja, por lo que la coordenada DH se define como `q3 = -recorrido`.
+
+Fuentes de parámetros:
+
+- Universal Robots, [DH Parameters for calculations of kinematics and dynamics](https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics/).
+- Kinova, [Gen3 Ultra lightweight robot User Guide](https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf), tabla 94 y figuras 84/88.
+- SCARA RRP didáctico: geometría nominal de dos eslabones de 250 mm definida para esta wiki.

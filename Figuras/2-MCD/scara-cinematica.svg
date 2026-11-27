@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" role="img" aria-labelledby="title desc">
+  <title id="title">SCARA RRP: eslabones y ejes articulares paralelos a X, Y o Z</title>
+  <desc id="desc">Vista axonométrica del SCARA. Los eslabones son líneas finas; los cilindros indican los joints y las líneas discontinuas muestran sus ejes paralelos al triedro X, Y, Z.</desc>
+  <defs>
+    <marker id="ax" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d1495b"/></marker>
+    <marker id="ay" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2a9d8f"/></marker>
+    <marker id="az" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2878b5"/></marker>
+    <marker id="move" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#2878b5"/></marker>
+    <marker id="turn" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#e28724"/></marker>
+    <style>
+      .title{font:700 27px sans-serif;fill:#172b3a}.subtitle{font:15px sans-serif;fill:#546978}.small{font:13px sans-serif;fill:#596e7c}
+      .link{fill:none;stroke:#263f50;stroke-width:2.8;stroke-linecap:round}.axis-x{stroke:#d1495b;stroke-width:2;stroke-dasharray:6 5}.axis-y{stroke:#2a9d8f;stroke-width:2;stroke-dasharray:6 5}.axis-z{stroke:#2878b5;stroke-width:2;stroke-dasharray:6 5}
+      .cyl{fill:#dce7ed;stroke:#24495e;stroke-width:2}.cap{fill:#f5f9fb;stroke:#24495e;stroke-width:2}.rot{fill:none;stroke:#e28724;stroke-width:2.4;marker-end:url(#turn)}
+      .tag{font:700 14px sans-serif;fill:#213746}.panel{fill:#f5f8fa;stroke:#d5e0e6;stroke-width:1.5}.head{font:700 17px sans-serif;fill:#213746}.row{font:14px sans-serif;fill:#263f50}
+    </style>
+  </defs>
+  <rect width="1120" height="700" fill="#fff"/>
+  <text x="38" y="42" class="title">SCARA RRP · cadena cinemática</text>
+  <text x="38" y="68" class="subtitle">Postura ilustrativa: L1 ∥ X, L2 ∥ Y y eje de J3 ∥ Z</text>
+
+  <!-- Triedro global de referencia. -->
+  <g fill="none" stroke-width="3">
+    <line x1="108" y1="205" x2="153" y2="231" stroke="#d1495b" marker-end="url(#ax)"/><line x1="108" y1="205" x2="63" y2="231" stroke="#2a9d8f" marker-end="url(#ay)"/><line x1="108" y1="205" x2="108" y2="150" stroke="#2878b5" marker-end="url(#az)"/>
+  </g>
+  <text x="160" y="239" class="tag" fill="#d1495b">X</text><text x="45" y="239" class="tag" fill="#2a9d8f">Y</text><text x="116" y="151" class="tag" fill="#2878b5">Z</text>
+
+  <!-- Esqueleto: L1 en X, L2 en Y y corredera en Z. -->
+  <ellipse cx="260" cy="300" rx="28" ry="10" fill="#eef3f6" stroke="#536d7b" stroke-width="2"/>
+  <path d="M260 300 L379.1 368.8 L260 437.5 L260 502.5" class="link"/>
+  <text x="225" y="337" class="small">base</text>
+
+  <!-- J1 y J2 giran alrededor de Z: las trazas discontinuas atraviesan sus cilindros. -->
+  <line x1="260" y1="250" x2="260" y2="350" class="axis-z"/>
+  <g transform="translate(260 300)"><rect x="-8" y="-14" width="16" height="28" class="cyl"/><ellipse cx="0" cy="-14" rx="8" ry="4" class="cap"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl"/></g>
+  <path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(260 300)" class="rot"/><text x="202" y="300" class="tag">J1 · R</text>
+  <line x1="379.1" y1="318.8" x2="379.1" y2="418.8" class="axis-z"/>
+  <g transform="translate(379.1 368.8)"><rect x="-8" y="-14" width="16" height="28" class="cyl"/><ellipse cx="0" cy="-14" rx="8" ry="4" class="cap"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl"/></g>
+  <path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(379.1 368.8)" class="rot"/><text x="401" y="343" class="tag">J2 · R</text>
+
+  <!-- J3 es prismático: eje Z discontinuo y flecha lineal, no flecha de giro. -->
+  <line x1="260" y1="387.5" x2="260" y2="487.5" class="axis-z"/>
+  <g transform="translate(260 437.5)"><rect x="-9" y="-15" width="18" height="30" class="cyl"/><ellipse cx="0" cy="-15" rx="9" ry="4.5" class="cap"/><ellipse cx="0" cy="15" rx="9" ry="4.5" class="cyl"/></g>
+  <line x1="304" y1="443" x2="304" y2="497" stroke="#2878b5" stroke-width="2.4" marker-start="url(#move)" marker-end="url(#move)"/><text x="315" y="475" class="tag">J3 · P</text>
+
+  <g><rect x="310" y="275" width="42" height="23" rx="11" fill="#fff" stroke="#ccd8df"/><text x="320" y="291" class="tag">L1</text></g>
+  <g><rect x="319" y="420" width="42" height="23" rx="11" fill="#fff" stroke="#ccd8df"/><text x="329" y="436" class="tag">L2</text></g>
+  <g><rect x="310" y="478" width="42" height="23" rx="11" fill="#fff" stroke="#ccd8df"/><text x="320" y="494" class="tag">s3</text></g>
+
+  <rect x="650" y="122" width="430" height="350" rx="12" class="panel"/>
+  <text x="680" y="161" class="head">Longitudes y articulaciones</text>
+  <text x="680" y="204" class="row">L1 · J1 → J2 · paralelo a X</text><text x="1045" y="204" text-anchor="end" class="row">250 mm</text><line x1="680" y1="217" x2="1050" y2="217" stroke="#d5e0e6"/>
+  <text x="680" y="250" class="row">L2 · J2 → J3 · paralelo a Y</text><text x="1045" y="250" text-anchor="end" class="row">250 mm</text><line x1="680" y1="263" x2="1050" y2="263" stroke="#d5e0e6"/>
+  <text x="680" y="296" class="row">s3 · recorrido prismático · paralelo a Z</text><text x="1045" y="296" text-anchor="end" class="row">245 mm</text>
+  <text x="680" y="356" class="small">J1 y J2 son revolutos (R); sus ejes</text><text x="680" y="377" class="small">discontinuos siguen Z. J3 es prismático (P).</text>
+  <text x="680" y="414" class="small">Rojo: X · verde: Y · azul: Z.</text><text x="680" y="435" class="small">Las líneas finas son eslabones; no carcasas.</text>
+  <text x="38" y="655" class="small">Croquis axonométrico esquemático · q₁ = 0°, q₂ = 90° · las cotas se miden entre ejes.</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" role="img" aria-labelledby="title desc">
+  <title id="title">UR5e: eslabones y ejes articulares paralelos a X, Y o Z</title>
+  <desc id="desc">Vista axonométrica del UR5e. Los seis eslabones son líneas finas; cilindros y líneas discontinuas muestran los ejes articulares paralelos a los ejes X, Y o Z del triedro de referencia.</desc>
+  <defs>
+    <marker id="ax" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d1495b"/></marker>
+    <marker id="ay" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2a9d8f"/></marker>
+    <marker id="az" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2878b5"/></marker>
+    <marker id="turn" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#e28724"/></marker>
+    <style>
+      .title{font:700 27px sans-serif;fill:#172b3a}.subtitle{font:15px sans-serif;fill:#546978}.small{font:13px sans-serif;fill:#596e7c}
+      .link{fill:none;stroke:#263f50;stroke-width:2.8;stroke-linecap:round}.axis-x{stroke:#d1495b;stroke-width:2;stroke-dasharray:6 5}.axis-y{stroke:#2a9d8f;stroke-width:2;stroke-dasharray:6 5}.axis-z{stroke:#2878b5;stroke-width:2;stroke-dasharray:6 5}
+      .cyl{fill:#dce7ed;stroke:#24495e;stroke-width:2}.cap{fill:#f5f9fb;stroke:#24495e;stroke-width:2}.rot{fill:none;stroke:#e28724;stroke-width:2.4;marker-end:url(#turn)}
+      .tag{font:700 13px sans-serif;fill:#213746}.panel{fill:#f5f8fa;stroke:#d5e0e6;stroke-width:1.5}.head{font:700 17px sans-serif;fill:#213746}.row{font:14px sans-serif;fill:#263f50}
+    </style>
+  </defs>
+  <rect width="1120" height="760" fill="#fff"/>
+  <text x="38" y="42" class="title">UR5e · cadena cinemática</text>
+  <text x="38" y="68" class="subtitle">Postura q = (0°, 0°, 0°, 0°, 0°, 0°) · cada tramo va paralelo a X, Y o Z</text>
+
+  <!-- Triedro global de referencia. -->
+  <g fill="none" stroke-width="3">
+    <line x1="108" y1="205" x2="153" y2="231" stroke="#d1495b" marker-end="url(#ax)"/><line x1="108" y1="205" x2="63" y2="231" stroke="#2a9d8f" marker-end="url(#ay)"/><line x1="108" y1="205" x2="108" y2="150" stroke="#2878b5" marker-end="url(#az)"/>
+  </g>
+  <text x="160" y="239" class="tag" fill="#d1495b">X</text><text x="45" y="239" class="tag" fill="#2a9d8f">Y</text><text x="116" y="151" class="tag" fill="#2878b5">Z</text>
+
+  <!-- Cadena cinemática nominal en q=0: tramos sucesivos alineados con los ejes globales. -->
+  <ellipse cx="480" cy="530" rx="31" ry="11" fill="#eef3f6" stroke="#536d7b" stroke-width="2"/>
+  <path d="M480 530 L480 468.2 L340.1 387.4 L211.1 313 L250 290.5 L250 328.4 L282.7 309.5" class="link"/>
+  <text x="438" y="568" class="small">base</text>
+
+  <!-- Los ejes discontinuos pasan por los cilindros y siguen el mismo XYZ del triedro. -->
+  <line x1="480" y1="480" x2="480" y2="580" class="axis-z"/>
+  <g transform="translate(480 530)"><rect x="-8" y="-14" width="16" height="28" class="cyl"/><ellipse cx="0" cy="-14" rx="8" ry="4" class="cap"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl"/></g><path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(480 530)" class="rot"/><text x="425" y="548" class="tag">J1</text>
+  <line x1="438.4" y1="492.2" x2="521.6" y2="444.2" class="axis-y"/>
+  <g transform="translate(480 468.2) rotate(60)"><rect x="-8" y="-14" width="16" height="28" class="cyl"/><ellipse cx="0" cy="-14" rx="8" ry="4" class="cap"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl"/></g><path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(480 468.2) rotate(60)" class="rot"/><text x="523" y="464" class="tag">J2</text>
+  <line x1="298.5" y1="411.4" x2="381.7" y2="363.4" class="axis-y"/>
+  <g transform="translate(340.1 387.4) rotate(60)"><rect x="-8" y="-14" width="16" height="28" class="cyl"/><ellipse cx="0" cy="-14" rx="8" ry="4" class="cap"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl"/></g><path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(340.1 387.4) rotate(60)" class="rot"/><text x="306" y="346" class="tag">J3</text>
+  <line x1="169.5" y1="337" x2="252.7" y2="289" class="axis-y"/>
+  <g transform="translate(211.1 313) rotate(60)"><rect x="-8" y="-14" width="16" height="28" class="cyl"/><ellipse cx="0" cy="-14" rx="8" ry="4" class="cap"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl"/></g><path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(211.1 313) rotate(60)" class="rot"/><text x="160" y="277" class="tag">J4</text>
+  <line x1="250" y1="240.5" x2="250" y2="340.5" class="axis-z"/>
+  <g transform="translate(250 290.5)"><rect x="-8" y="-14" width="16" height="28" class="cyl"/><ellipse cx="0" cy="-14" rx="8" ry="4" class="cap"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl"/></g><path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(250 290.5)" class="rot"/><text x="265" y="274" class="tag">J5</text>
+  <line x1="208.4" y1="368.4" x2="291.6" y2="320.4" class="axis-y"/>
+  <g transform="translate(250 328.4) rotate(60)"><rect x="-8" y="-14" width="16" height="28" class="cyl"/><ellipse cx="0" cy="-14" rx="8" ry="4" class="cap"/><ellipse cx="0" cy="14" rx="8" ry="4" class="cyl"/></g><path d="M-22 10 A22 16 0 1 1 22 -10" transform="translate(250 328.4) rotate(60)" class="rot"/><text x="292" y="346" class="tag">J6</text>
+
+  <g><rect x="423" y="432" width="40" height="22" rx="11" fill="#fff" stroke="#ccd8df"/><text x="433" y="447" class="tag">L1</text></g>
+  <g><rect x="438" y="397" width="40" height="22" rx="11" fill="#fff" stroke="#ccd8df"/><text x="448" y="412" class="tag">L2</text></g>
+  <g><rect x="271" y="273" width="40" height="22" rx="11" fill="#fff" stroke="#ccd8df"/><text x="281" y="288" class="tag">L3</text></g>
+  <g><rect x="163" y="319" width="40" height="22" rx="11" fill="#fff" stroke="#ccd8df"/><text x="173" y="334" class="tag">L4</text></g>
+  <g><rect x="280" y="248" width="40" height="22" rx="11" fill="#fff" stroke="#ccd8df"/><text x="290" y="263" class="tag">L5</text></g>
+  <g><rect x="298" y="335" width="40" height="22" rx="11" fill="#fff" stroke="#ccd8df"/><text x="308" y="350" class="tag">L6</text></g>
+
+  <rect x="650" y="122" width="430" height="430" rx="12" class="panel"/>
+  <text x="680" y="161" class="head">Distancias nominales entre ejes</text>
+  <text x="680" y="204" class="row">L1 · J1 → J2 · paralelo a Z</text><text x="1045" y="204" text-anchor="end" class="row">162,5 mm</text><line x1="680" y1="217" x2="1050" y2="217" stroke="#d5e0e6"/>
+  <text x="680" y="250" class="row">L2 · J2 → J3 · paralelo a X</text><text x="1045" y="250" text-anchor="end" class="row">425,0 mm</text><line x1="680" y1="263" x2="1050" y2="263" stroke="#d5e0e6"/>
+  <text x="680" y="296" class="row">L3 · J3 → J4 · paralelo a X</text><text x="1045" y="296" text-anchor="end" class="row">392,2 mm</text><line x1="680" y1="309" x2="1050" y2="309" stroke="#d5e0e6"/>
+  <text x="680" y="342" class="row">L4 · J4 → J5 · paralelo a Y</text><text x="1045" y="342" text-anchor="end" class="row">133,3 mm</text><line x1="680" y1="355" x2="1050" y2="355" stroke="#d5e0e6"/>
+  <text x="680" y="388" class="row">L5 · J5 → J6 · paralelo a Z</text><text x="1045" y="388" text-anchor="end" class="row">99,7 mm</text><line x1="680" y1="401" x2="1050" y2="401" stroke="#d5e0e6"/>
+  <text x="680" y="434" class="row">L6 · J6 → herramienta · paralelo a Y</text><text x="1045" y="434" text-anchor="end" class="row">99,6 mm</text>
+  <text x="680" y="492" class="small">Los ejes discontinuos atraviesan los cilindros.</text><text x="680" y="513" class="small">Coinciden en dirección con X, Y o Z del triedro.</text>
+  <text x="38" y="735" class="small">Rojo: X · verde: Y · azul: Z · líneas oscuras: eslabones · cotas entre ejes, no dimensiones de carcasa.</text>
+</svg>
