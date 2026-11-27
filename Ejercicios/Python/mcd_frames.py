@@ -129,29 +129,41 @@ def unit(vector: np.ndarray) -> np.ndarray:
     return vector / length
 
 
-def make_axes(robot: Robot) -> tuple[list[np.ndarray], list[np.ndarray], list[np.ndarray]]:
-    """Devuelve puntos/ejes articulares y las matrices de DH clásica en q=0."""
+def make_axes(
+    robot: Robot, configuration: tuple[float, ...] | None = None
+) -> tuple[list[np.ndarray], list[np.ndarray], list[np.ndarray]]:
+    """Devuelve ejes articulares y marcos DH1 en la configuración indicada."""
+    if configuration is None:
+        configuration = (0.0,) * len(robot.rows)
+    if len(configuration) != len(robot.rows):
+        raise ValueError(f"{robot.name}: se esperaban {len(robot.rows)} valores articulares")
     transform = rx(robot.base_alpha)
     origins: list[np.ndarray] = []
     directions: list[np.ndarray] = []
     frames = [transform.copy()]
-    for row in robot.rows:
+    for row, q in zip(robot.rows, configuration):
         origins.append(transform[:3, 3].copy())
         directions.append(unit(transform[:3, 2].copy()))
-        transform = transform @ classical_transform(row)
+        transform = transform @ classical_transform(row, q)
         frames.append(transform.copy())
     return origins, directions, frames
 
 
-def modified_frames(robot: Robot) -> list[np.ndarray]:
-    """Genera los marcos directamente desde la tabla DH modificada de Craig."""
+def modified_frames(
+    robot: Robot, configuration: tuple[float, ...] | None = None
+) -> list[np.ndarray]:
+    """Genera los marcos DH2 de Craig en la configuración indicada."""
+    if configuration is None:
+        configuration = (0.0,) * len(robot.rows)
+    if len(configuration) != len(robot.rows):
+        raise ValueError(f"{robot.name}: se esperaban {len(robot.rows)} valores articulares")
     base = rx(robot.base_alpha)
     frames = [base]
-    for index, row in enumerate(robot.rows):
+    for index, (row, q) in enumerate(zip(robot.rows, configuration)):
         previous = robot.rows[index - 1] if index else None
         a_previous = previous.a if previous else 0.0
         alpha_previous = previous.alpha if previous else 0.0
-        transform = modified_transform(row, a_previous, alpha_previous)
+        transform = modified_transform(row, a_previous, alpha_previous, q)
         frames.append(frames[-1] @ transform)
     # La última torsión clásica se representa como un marco fijo hacia la interfaz.
     tool = rx(robot.rows[-1].alpha)
@@ -161,8 +173,9 @@ def modified_frames(robot: Robot) -> list[np.ndarray]:
 
 
 def save_figure(fig: plt.Figure, filename: str) -> None:
-    FIGURES.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURES / filename, dpi=220, bbox_inches="tight", facecolor="white")
+    output = FIGURES / filename
+    output.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output, dpi=220, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
@@ -205,9 +218,15 @@ def draw_robot_skeleton(ax: plt.Axes, origins: list[np.ndarray], endpoint: np.nd
     return points
 
 
-def frame_diagram(robot: Robot, origins: list[np.ndarray], directions: list[np.ndarray], convention: str) -> None:
-    _, _, classical = make_axes(robot)
-    frames = classical if convention == "dh1" else modified_frames(robot)
+def frame_diagram(
+    robot: Robot,
+    convention: str,
+    configuration: tuple[float, ...],
+    filename: str,
+    case_label: str,
+) -> None:
+    origins, directions, classical = make_axes(robot, configuration)
+    frames = classical if convention == "dh1" else modified_frames(robot, configuration)
     terminal = classical[-1][:3, 3]
     points = np.vstack([*origins, terminal, *[frame[:3, 3] for frame in frames]])
     fig = plt.figure(figsize=(10.5, 8))
@@ -218,9 +237,31 @@ def frame_diagram(robot: Robot, origins: list[np.ndarray], directions: list[np.n
     labels = [f"F{index}" for index in range(len(frames) - 1)] + ["E"]
     for index, (frame, label) in enumerate(zip(frames, labels)):
         draw_axes(ax, frame, axis_length, label, index)
-    fig.text(0.5, 0.02, "q = 0 · x rojo, y verde, z azul · ejes de los joints y marcos asignados según la convención indicada", ha="center", fontsize=9)
+    if case_label == "Referencia · q=0":
+        caption = "q = 0 · x rojo, y verde, z azul · ejes de los joints y marcos asignados según la convención indicada"
+    else:
+        caption = f"{case_label} · x rojo, y verde, z azul · ejes articulares y marcos según {convention.upper()}"
+    fig.text(0.5, 0.02, caption, ha="center", fontsize=9)
     fig.tight_layout(rect=(0, 0.05, 1, 0.95))
-    save_figure(fig, f"{robot.key}_{convention}_marcos.png")
+    save_figure(fig, filename)
+
+
+def validation_configurations(robot: Robot) -> tuple[tuple[str, tuple[float, ...]], ...]:
+    """Postura base, J2 +45° y J2 +45° acumulado con cambio en J3."""
+    base = [0.0] * len(robot.rows)
+    second_joint = base.copy()
+    second_joint[1] = pi / 4
+    cumulative = second_joint.copy()
+    if robot.key == "scara":
+        # El tercer joint es prismático y su coordenada positiva baja.
+        cumulative[2] = 0.050
+    else:
+        cumulative[2] = pi / 4
+    return (
+        ("base", tuple(base)),
+        ("j2", tuple(second_joint)),
+        ("j2_j3", tuple(cumulative)),
+    )
 
 
 def main() -> None:
@@ -231,11 +272,26 @@ def main() -> None:
     robots = ROBOTS.values() if args.robot == "todos" else (ROBOTS[args.robot],)
     methods = ("dh1", "dh2") if args.metodo == "todos" else (args.metodo,)
     for robot in robots:
-        origins, directions, frames = make_axes(robot)
+        configurations = validation_configurations(robot)
         for method in methods:
-            frame_diagram(robot, origins, directions, method)
+            cases = configurations if method == "dh1" else configurations[:1]
+            for case, configuration in cases:
+                if case == "base":
+                    case_label = "Referencia · q=0"
+                    filename = f"{robot.key}_{method}_marcos.png"
+                elif case == "j2":
+                    case_label = "J2 +45°"
+                    filename = f"comprobacion/{robot.key}_{method}_j2.png"
+                else:
+                    case_label = (
+                        "J2 +45°, J3 +0.050 m"
+                        if robot.key == "scara"
+                        else "J2 +45°, J3 +45°"
+                    )
+                    filename = f"comprobacion/{robot.key}_{method}_j2_j3.png"
+                frame_diagram(robot, method, configuration, filename, case_label)
     print(f"Figuras guardadas en: {FIGURES}")
-    print("Se generaron los marcos DH de tablas nominales en q=0; no se carga ningún URDF.")
+    print("Se generaron los marcos DH para las configuraciones de referencia y prueba; no se carga ningún URDF.")
 
 
 if __name__ == "__main__":
