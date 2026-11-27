@@ -149,4 +149,3 @@ def fixed_writexml(self, writer, indent="", addindent="", newl=""):
 
 # replace minidom's function with ours
 xml.dom.minidom.Element.writexml = fixed_writexml
-

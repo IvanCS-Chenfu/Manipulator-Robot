@@ -68,4 +68,3 @@ def error(*args, **kwargs):
     defaults = dict(file=sys.stderr, alt_text='error: ', color='red')
     defaults.update(kwargs)
     message(*args, **defaults)
-

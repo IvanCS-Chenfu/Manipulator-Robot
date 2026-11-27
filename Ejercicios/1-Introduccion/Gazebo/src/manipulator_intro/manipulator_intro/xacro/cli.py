@@ -140,4 +140,3 @@ def process_args(argv, require_input=True):
 
     options.mappings = mappings
     return options, pos_args[0]
-

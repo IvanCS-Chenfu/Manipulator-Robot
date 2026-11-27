@@ -399,4 +399,3 @@ def _collect_args(arg_str):
         if state == _IN:
             buff.write(c)
     return args
-

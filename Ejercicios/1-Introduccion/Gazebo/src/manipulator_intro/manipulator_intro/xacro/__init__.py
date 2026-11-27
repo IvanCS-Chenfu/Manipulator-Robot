@@ -1189,4 +1189,3 @@ def process(input_file_name, just_deps=False, xacro_ns=True, verbosity=1, mappin
 def main():
     opts, input_file_name = process_args(sys.argv[1:])
     _process(input_file_name, vars(opts))
-
