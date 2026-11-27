@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot name="kinova_gen3_tfm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find kortex_description)/robots/kortex_robot.xacro"/>
+  <xacro:include filename="$(find simulacion)/urdf/tools/end_effectors.xacro"/>
+  <xacro:arg name="end_effector" default="pusher"/><xacro:arg name="camera_enabled" default="false"/><xacro:arg name="camera_parent_link" default="end_effector_link"/><xacro:arg name="camera_xyz" default="0 0 0"/><xacro:arg name="camera_rpy" default="0 0 0"/><xacro:arg name="stereo_baseline_m" default="0"/>
+  <xacro:arg name="camera_width" default="640"/><xacro:arg name="camera_height" default="480"/><xacro:arg name="camera_rate" default="30"/><xacro:arg name="camera_horizontal_fov" default="1.047"/><xacro:arg name="rgbd_width" default="640"/><xacro:arg name="rgbd_height" default="480"/><xacro:arg name="rgbd_rate" default="30"/><xacro:arg name="rgbd_horizontal_fov" default="1.047"/>
+  <xacro:property name="selected_end_effector" value="$(arg end_effector)"/><xacro:property name="selected_camera_enabled" value="${'$(arg camera_enabled)' == 'true' or '$(arg camera_enabled)' == 'True'}"/>
+  <link name="world"/>
+  <xacro:load_robot parent="world" prefix="" arm="gen3" gripper="" gripper_joint_name="finger_joint" dof="7" vision="false" robot_ip="0.0.0.0" username="admin" password="admin" port="10000" port_realtime="10001" session_inactivity_timeout_ms="60000" connection_inactivity_timeout_ms="2000"><origin xyz="0 0 0" rpy="0 0 0"/></xacro:load_robot>
+  <xacro:if value="${selected_end_effector == 'robotiq_2f_85'}"><xacro:robotiq_gripper name="gen3_robotiq" prefix="tool_" parent="end_effector_link"><origin xyz="0 0 0" rpy="0 0 0"/></xacro:robotiq_gripper></xacro:if>
+  <xacro:if value="${selected_end_effector == 'pusher'}"><xacro:tfm_pusher parent="end_effector_link" prefix="tool_"/></xacro:if>
+  <xacro:if value="${selected_end_effector == 'rgbd_camera'}"><xacro:tfm_rgbd_tool parent="end_effector_link" prefix="tool_" width="$(arg rgbd_width)" height="$(arg rgbd_height)" rate="$(arg rgbd_rate)" horizontal_fov="$(arg rgbd_horizontal_fov)"/></xacro:if>
+  <xacro:if value="${selected_camera_enabled}"><xacro:tfm_mount_camera parent="$(arg camera_parent_link)" prefix="wrist_" xyz="$(arg camera_xyz)" rpy="$(arg camera_rpy)" baseline="$(arg stereo_baseline_m)" width="$(arg camera_width)" height="$(arg camera_height)" rate="$(arg camera_rate)" horizontal_fov="$(arg camera_horizontal_fov)"/></xacro:if>
+</robot>

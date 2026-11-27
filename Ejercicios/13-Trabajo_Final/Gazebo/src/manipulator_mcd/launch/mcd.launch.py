@@ -1,0 +1,104 @@
+from pathlib import Path
+import sys
+import uuid
+
+import yaml
+from ament_index_python.packages import get_package_prefix, get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, ExecuteProcess, OpaqueFunction
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+
+
+def _launch_nodes(context):
+    share = Path(get_package_share_directory("manipulator_mcd"))
+    prefix = Path(get_package_prefix("manipulator_mcd"))
+    config_path = Path(LaunchConfiguration("config").perform(context)).resolve()
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
+    robot = config.get("robot")
+    chains = config.get("chains", {})
+    if robot not in {"scara_rrp", "ur5e", "kinova_gen3"}:
+        raise RuntimeError("robot debe ser scara_rrp, ur5e o kinova_gen3")
+    if robot not in chains:
+        raise RuntimeError(f"Falta la selección base_link/tip_link para {robot!r} en mcd.yaml")
+
+    # Se expande el Xacro con el mismo código incluido en el paquete.
+    sys.path.insert(0, str(share))
+    from manipulator_mcd.scene import expanded_urdf
+
+    description = expanded_urdf(share, robot)
+    selected_chain = chains[robot]
+    gazebo_partition = f"MCD_{robot}_{uuid.uuid4().hex[:8]}"
+    mcd_parameters = {
+        "robot_description": description,
+        "base_link": selected_chain["base_link"],
+        "tip_link": selected_chain["tip_link"],
+        "dh_convention": config.get("dh_convention", "dh1"),
+        "joint_state_topic": config.get("joint_state_topic", "/joint_states"),
+        "marker_topic": config.get("marker_topic", "/mcd/frames"),
+        "frame_id": config.get("frame_id", "mcd_world"),
+        "base_pose": config.get("base_pose", [0.0] * 6),
+        "axis_length": config.get("axis_length", 0.12),
+    }
+    scene_executable = prefix / "lib" / "manipulator_mcd" / "scene"
+    return [
+        ExecuteProcess(
+            cmd=[
+                sys.executable, str(scene_executable), "--config", str(config_path),
+                "--partition", gazebo_partition,
+            ],
+            output="screen",
+        ),
+        Node(
+            package="manipulator_gz_joint_state_bridge",
+            executable="gazebo_joint_state_bridge",
+            name="gazebo_joint_state_bridge",
+            parameters=[{
+                "gz_topic": f"/world/empty/model/{robot}/joint_state",
+                "joint_state_topic": config.get("joint_state_topic", "/joint_states"),
+            }],
+            additional_env={"GZ_PARTITION": gazebo_partition},
+            output="screen",
+        ),
+        Node(
+            package="manipulator_mcd",
+            executable="mcd_frames",
+            name="mcd_frames",
+            prefix=sys.executable,
+            output="screen",
+            parameters=[mcd_parameters],
+        ),
+        # Marco fijo auxiliar de visualización. Es identidad y no procede del URDF;
+        # RViz recibe la geometría articular únicamente como MarkerArray del MCD.
+        Node(
+            package="tf2_ros",
+            executable="static_transform_publisher",
+            name="mcd_world_frame",
+            arguments=[
+                "--frame-id", "world",
+                "--child-frame-id", str(config.get("frame_id", "mcd_world")),
+            ],
+            output="screen",
+        ),
+        Node(
+            package="rviz2",
+            executable="rviz2",
+            name="rviz2_mcd",
+            arguments=["-d", str(share / "rviz" / "mcd_frames.rviz")],
+            output="screen",
+        ),
+    ]
+
+
+def generate_launch_description():
+    share = get_package_share_directory("manipulator_mcd")
+    return LaunchDescription(
+        [
+            DeclareLaunchArgument(
+                "config",
+                default_value=str(Path(share) / "config" / "mcd.yaml"),
+                description="Robot, cadena base-efector y parámetros de visualización del MCD",
+            ),
+            OpaqueFunction(function=_launch_nodes),
+        ]
+    )
