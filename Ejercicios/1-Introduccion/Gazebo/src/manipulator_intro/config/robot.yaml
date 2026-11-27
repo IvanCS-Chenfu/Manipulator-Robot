@@ -1,0 +1,2 @@
+# Único parámetro que se modifica para elegir el robot.
+robot: ur5e  # opciones: scara_rrp, ur5e, kinova_gen3
