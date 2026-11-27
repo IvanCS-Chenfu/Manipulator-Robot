@@ -26,7 +26,7 @@ Robots disponibles: `scara`, `ur5e` y `gen3`. Métodos: `dh1` y `dh2`.
 
 ## Datos y límites del esquema
 
-El programa contiene parámetros nominales explícitos y no abre ni interpreta archivos URDF. Los datos del UR5e proceden de la tabla cinemática publicada por Universal Robots; los del Gen3, de la tabla de DH clásica para la muñeca esférica de 7 DoF de su guía de usuario. El SCARA RRP es el modelo didáctico definido en este proyecto, con dos eslabones de 250 mm. La vista DH2 asigna los marcos modificados a las mismas líneas articulares mediante normales comunes.
+El programa contiene parámetros nominales explícitos y no abre ni interpreta archivos URDF. Los datos del UR5e proceden de la tabla cinemática publicada por Universal Robots; los del Gen3, de la tabla de DH clásica para la muñeca esférica de 7 DoF de su guía de usuario. El SCARA RRP es el modelo didáctico definido en este proyecto, con dos eslabones de 250 mm. La vista DH2 se genera con las transformaciones modificadas de Craig a partir de los parámetros del mismo modelo; conserva la pose del efector, aunque cambien los marcos intermedios.
 
 Las vistas son esquemas de ejes y longitudes cinemáticas. No representan la carcasa, las dimensiones exteriores ni la calibración particular de una unidad física. Se usa la postura nominal `q = 0`. En el SCARA, el recorrido prismático positivo baja, por lo que la coordenada DH se define como `q3 = -recorrido`.
 

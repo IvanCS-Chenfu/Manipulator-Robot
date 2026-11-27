@@ -113,15 +113,20 @@ def classical_transform(row: DHRow, q: float = 0.0) -> np.ndarray:
     return rz(theta) @ tz(d) @ tx(row.a) @ rx(row.alpha)
 
 
+def modified_transform(
+    row: DHRow, a_previous: float, alpha_previous: float, q: float = 0.0
+) -> np.ndarray:
+    """Transformación Craig: Rx(alpha[i-1]) Tx(a[i-1]) Rz(theta[i]) Tz(d[i])."""
+    theta = row.offset + (q if row.kind == "R" else 0.0)
+    d = row.d + (row.sign * q if row.kind == "P" else 0.0)
+    return rx(alpha_previous) @ tx(a_previous) @ rz(theta) @ tz(d)
+
+
 def unit(vector: np.ndarray) -> np.ndarray:
     length = np.linalg.norm(vector)
     if length < 1e-10:
         raise ValueError("No se puede normalizar un vector nulo")
     return vector / length
-
-
-def project_perpendicular(vector: np.ndarray, normal: np.ndarray) -> np.ndarray:
-    return vector - np.dot(vector, normal) * normal
 
 
 def make_axes(robot: Robot) -> tuple[list[np.ndarray], list[np.ndarray], list[np.ndarray]]:
@@ -138,66 +143,20 @@ def make_axes(robot: Robot) -> tuple[list[np.ndarray], list[np.ndarray], list[np
     return origins, directions, frames
 
 
-def closest_points(
-    p1: np.ndarray, z1: np.ndarray, p2: np.ndarray, z2: np.ndarray
-) -> tuple[np.ndarray, np.ndarray]:
-    """Puntos más próximos sobre dos ejes; sirve también para ejes paralelos."""
-    cross = np.cross(z1, z2)
-    if np.linalg.norm(cross) < 1e-9:
-        first = p1
-        second = p1 + project_perpendicular(p2 - p1, z1)
-        return first, second
-    delta = p2 - p1
-    denominator = 1.0 - float(np.dot(z1, z2)) ** 2
-    s = (float(np.dot(delta, z1)) - float(np.dot(delta, z2)) * float(np.dot(z1, z2))) / denominator
-    t = (float(np.dot(delta, z1)) * float(np.dot(z1, z2)) - float(np.dot(delta, z2))) / denominator
-    return p1 + s * z1, p2 + t * z2
-
-
-def make_frame(origin: np.ndarray, x_axis: np.ndarray, z_axis: np.ndarray) -> np.ndarray:
-    z_axis = unit(z_axis)
-    x_axis = project_perpendicular(x_axis, z_axis)
-    if np.linalg.norm(x_axis) < 1e-8:
-        seed = np.array([1.0, 0.0, 0.0]) if abs(z_axis[0]) < 0.8 else np.array([0.0, 1.0, 0.0])
-        x_axis = project_perpendicular(seed, z_axis)
-    x_axis = unit(x_axis)
-    y_axis = unit(np.cross(z_axis, x_axis))
-    x_axis = unit(np.cross(y_axis, z_axis))
-    frame = np.eye(4)
-    frame[:3, 0], frame[:3, 1], frame[:3, 2] = x_axis, y_axis, z_axis
-    frame[:3, 3] = origin
-    return frame
-
-
-def modified_frames(robot: Robot, origins: list[np.ndarray], directions: list[np.ndarray]) -> list[np.ndarray]:
-    """Coloca z_i sobre el eje i y x sobre las normales comunes consecutivas."""
+def modified_frames(robot: Robot) -> list[np.ndarray]:
+    """Genera los marcos directamente desde la tabla DH modificada de Craig."""
     base = rx(robot.base_alpha)
     frames = [base]
-    for index, (origin, direction) in enumerate(zip(origins, directions)):
-        if index > 0:
-            _, frame_origin = closest_points(
-                origins[index - 1], directions[index - 1], origin, direction
-            )
-        else:
-            frame_origin = origin
-        if index + 1 < len(origins):
-            first, second = closest_points(
-                origin, direction, origins[index + 1], directions[index + 1]
-            )
-            normal = second - first
-        else:
-            _, _, classical = make_axes(robot)
-            normal = classical[-1][:3, 0]
-        if np.linalg.norm(normal) < 1e-8:
-            neighbor = directions[min(index + 1, len(directions) - 1)]
-            normal = np.cross(direction, neighbor)
-        if np.linalg.norm(normal) < 1e-8:
-            normal = np.array([1.0, 0.0, 0.0])
-        frames.append(make_frame(frame_origin, normal, direction))
-    # La herramienta se añade mediante la transformación fija tras el último joint.
-    _, _, classical = make_axes(robot)
-    end = classical[-1]
-    frames.append(end)
+    for index, row in enumerate(robot.rows):
+        previous = robot.rows[index - 1] if index else None
+        a_previous = previous.a if previous else 0.0
+        alpha_previous = previous.alpha if previous else 0.0
+        transform = modified_transform(row, a_previous, alpha_previous)
+        frames.append(frames[-1] @ transform)
+    # La última torsión clásica se representa como un marco fijo hacia la interfaz.
+    tool = rx(robot.rows[-1].alpha)
+    if not np.allclose(tool, np.eye(4)):
+        frames.append(frames[-1] @ tool)
     return frames
 
 
@@ -226,13 +185,14 @@ def setup_3d(ax: plt.Axes, points: np.ndarray, title: str) -> None:
 
 def draw_axes(ax: plt.Axes, frame: np.ndarray, length: float, label: str, index: int = 0) -> None:
     origin = frame[:3, 3]
-    for index, axis in enumerate(("x", "y", "z")):
-        vector = frame[:3, index] * length
+    for axis_index, axis in enumerate(("x", "y", "z")):
+        vector = frame[:3, axis_index] * length
         ax.quiver(*origin, *vector, color=COLORS[axis], linewidth=1.8, arrow_length_ratio=0.16)
     ax.scatter(*origin, color="#202124", s=12, depthshade=False)
     # Desplaza las etiquetas alrededor del eje para que no se tapen en Gen3.
     angle = index * 2.0 * pi / 7.0
-    label_offset = np.array([cos(angle), sin(angle), 0.25]) * length * 0.52
+    vertical_side = 0.55 if index % 2 == 0 else -0.55
+    label_offset = np.array([cos(angle), sin(angle), vertical_side]) * length * 0.8
     ax.text(*(origin + label_offset), label, fontsize=8, weight="bold",
             bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.72, "pad": 1.0})
 
@@ -247,7 +207,7 @@ def draw_robot_skeleton(ax: plt.Axes, origins: list[np.ndarray], endpoint: np.nd
 
 def frame_diagram(robot: Robot, origins: list[np.ndarray], directions: list[np.ndarray], convention: str) -> None:
     _, _, classical = make_axes(robot)
-    frames = classical if convention == "dh1" else modified_frames(robot, origins, directions)
+    frames = classical if convention == "dh1" else modified_frames(robot)
     terminal = classical[-1][:3, 3]
     points = np.vstack([*origins, terminal, *[frame[:3, 3] for frame in frames]])
     fig = plt.figure(figsize=(10.5, 8))
@@ -255,10 +215,7 @@ def frame_diagram(robot: Robot, origins: list[np.ndarray], directions: list[np.n
     draw_robot_skeleton(ax, origins, terminal)
     setup_3d(ax, points, f"{robot.name} · {'DH clásica (DH1)' if convention == 'dh1' else 'DH modificada (DH2)'}")
     axis_length = max(float(np.ptp(points, axis=0).max()), 0.3) * (0.12 if len(origins) > 5 else 0.18)
-    if convention == "dh1":
-        labels = [f"F{index}" for index in range(len(frames) - 1)] + ["E"]
-    else:
-        labels = ["F0"] + [f"F{index}" for index in range(1, len(frames) - 1)] + ["E"]
+    labels = [f"F{index}" for index in range(len(frames) - 1)] + ["E"]
     for index, (frame, label) in enumerate(zip(frames, labels)):
         draw_axes(ax, frame, axis_length, label, index)
     fig.text(0.5, 0.02, "q = 0 · x rojo, y verde, z azul · ejes de los joints y marcos asignados según la convención indicada", ha="center", fontsize=9)
