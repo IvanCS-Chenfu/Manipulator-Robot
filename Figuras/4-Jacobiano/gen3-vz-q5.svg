@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="800px" height="47.25pt" viewBox="0 0 800 47.25" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>\frac{837 s_{6} \left(c_{2} c_{3}^{2} s_{4} s_{5} + c_{2} s_{3}^{2} s_{4} s_{5} + c_{3} c_{4} s_{2} s_{5} + c_{4}^{2} c_{5} s_{2} s_{3} + c_{5} s_{2} s_{3} s_{4}^{2}\right)}{5000}</title>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="365.13pt" height="46.636875pt" viewBox="0 0 365.13 46.636875" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>\frac{837 s_{6} \left(c_{2} c_{3}^{2} s_{4} s_{5} + c_{2} s_{3}^{2} s_{4} s_{5} + c_{3} c_{4} s_{2} s_{5} + c_{4}^{2} c_{5} s_{2} s_{3} + c_{5} s_{2} s_{3} s_{4}^{2}\right)}{5000}</title>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-28T18:59:31.464374</dc:date>
+    <dc:date>2026-11-28T19:05:07.179261</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,22 +21,22 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 47.25
-L 600 47.25
-L 600 0
+   <path d="M 0 46.636875
+L 365.13 46.636875
+L 365.13 0
 L 0 0
-L 0 47.25
+L 0 46.636875
 z
 " style="fill: none"/>
   </g>
   <g id="line2d_1">
-   <path d="M 118.875 26.25
-L 481.125 26.25
+   <path d="M 1.44 24.39
+L 363.69 24.39
 " style="fill: none; stroke: #1f2328; stroke-linecap: square"/>
   </g>
   <g id="text_1">
    <!-- $837 s_{6} \left(c_{2} c_{3}^{2} s_{4} s_{5} + c_{2} s_{3}^{2} s_{4} s_{5} + c_{3} c_{4} s_{2} s_{5} + c_{4}^{2} c_{5} s_{2} s_{3} + c_{5} s_{2} s_{3} s_{4}^{2}\right)$ -->
-   <g style="fill: #1f2328" transform="translate(125.94 14.22) scale(0.12 -0.12)">
+   <g style="fill: #1f2328" transform="translate(8.505 12.36) scale(0.12 -0.12)">
     <defs>
      <path id="DejaVuSans-38" d="M 2034 2216
 Q 1584 2216 1326 1975
@@ -370,7 +370,7 @@ z
   </g>
   <g id="text_2">
    <!-- $5000$ -->
-   <g style="fill: #1f2328" transform="translate(284.7 44.56125) scale(0.12 -0.12)">
+   <g style="fill: #1f2328" transform="translate(167.265 42.70125) scale(0.12 -0.12)">
     <defs>
      <path id="DejaVuSans-30" d="M 2034 4250
 Q 1547 4250 1301 3770

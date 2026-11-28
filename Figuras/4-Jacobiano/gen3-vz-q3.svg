@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="800px" height="47.25pt" viewBox="0 0 800 47.25" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>\frac{s_{2} \cdot \left(1674 c_{3} s_{5} s_{6} + 128 c_{3} + 1674 c_{4} c_{5} s_{3} s_{6} + 1674 c_{6} s_{3} s_{4} + 3143 s_{3} s_{4}\right)}{10000}</title>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="407.13pt" height="45.24375pt" viewBox="0 0 407.13 45.24375" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>\frac{s_{2} \cdot \left(1674 c_{3} s_{5} s_{6} + 128 c_{3} + 1674 c_{4} c_{5} s_{3} s_{6} + 1674 c_{6} s_{3} s_{4} + 3143 s_{3} s_{4}\right)}{10000}</title>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-28T18:59:30.772780</dc:date>
+    <dc:date>2026-11-28T19:05:06.334004</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,22 +21,22 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 47.25
-L 600 47.25
-L 600 0
+   <path d="M 0 45.24375
+L 407.13 45.24375
+L 407.13 0
 L 0 0
-L 0 47.25
+L 0 45.24375
 z
 " style="fill: none"/>
   </g>
   <g id="line2d_1">
-   <path d="M 97.875 26.25
-L 502.125 26.25
+   <path d="M 1.44 22.996875
+L 405.69 22.996875
 " style="fill: none; stroke: #1f2328; stroke-linecap: square"/>
   </g>
   <g id="text_1">
    <!-- $s_{2} \cdot \left(1674 c_{3} s_{5} s_{6} + 128 c_{3} + 1674 c_{4} c_{5} s_{3} s_{6} + 1674 c_{6} s_{3} s_{4} + 3143 s_{3} s_{4}\right)$ -->
-   <g style="fill: #1f2328" transform="translate(104.7 13.81125) scale(0.12 -0.12)">
+   <g style="fill: #1f2328" transform="translate(8.265 10.558125) scale(0.12 -0.12)">
     <defs>
      <path id="DejaVuSans-Oblique-73" d="M 3200 3397
 L 3091 2853
@@ -394,7 +394,7 @@ z
   </g>
   <g id="text_2">
    <!-- $10000$ -->
-   <g style="fill: #1f2328" transform="translate(280.86 44.56125) scale(0.12 -0.12)">
+   <g style="fill: #1f2328" transform="translate(184.425 41.308125) scale(0.12 -0.12)">
     <defs>
      <path id="DejaVuSans-30" d="M 2034 4250
 Q 1547 4250 1301 3770

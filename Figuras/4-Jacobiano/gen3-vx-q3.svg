@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="800px" height="84.75pt" viewBox="0 0 800 84.75" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>- \frac{1674 c_{1} c_{2} c_{3} s_{5} s_{6} + 128 c_{1} c_{2} c_{3} + 1674 c_{1} c_{2} c_{4} c_{5} s_{3} s_{6} + 1674 c_{1} c_{2} c_{6} s_{3} s_{4} + 3143 c_{1} c_{2} s_{3} s_{4} + 1674 c_{2}^{2} c_{3} c_{4} c_{5} s_{1} s_{6} + 1674 c_{2}^{2} c_{3} c_{6} s_{1} s_{4} + 3143 c_{2}^{2} c_{3} s_{1} s_{4} - 1674 c_{2}^{2} s_{1} s_{3} s_{5} s_{6} - 128 c_{2}^{2} s_{1} s_{3} + 1674 c_{3} c_{4} c_{5} s_{1} s_{2}^{2} s_{6} + 1674 c_{3} c_{6} s_{1} s_{2}^{2} s_{4} + 3143 c_{3} s_{1} s_{2}^{2} s_{4} - 1674 s_{1} s_{2}^{2} s_{3} s_{5} s_{6} - 128 s_{1} s_{2}^{2} s_{3}}{10000}</title>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="511.38pt" height="82.74375pt" viewBox="0 0 511.38 82.74375" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>- \frac{1674 c_{1} c_{2} c_{3} s_{5} s_{6} + 128 c_{1} c_{2} c_{3} + 1674 c_{1} c_{2} c_{4} c_{5} s_{3} s_{6} + 1674 c_{1} c_{2} c_{6} s_{3} s_{4} + 3143 c_{1} c_{2} s_{3} s_{4} + 1674 c_{2}^{2} c_{3} c_{4} c_{5} s_{1} s_{6} + 1674 c_{2}^{2} c_{3} c_{6} s_{1} s_{4} + 3143 c_{2}^{2} c_{3} s_{1} s_{4} - 1674 c_{2}^{2} s_{1} s_{3} s_{5} s_{6} - 128 c_{2}^{2} s_{1} s_{3} + 1674 c_{3} c_{4} c_{5} s_{1} s_{2}^{2} s_{6} + 1674 c_{3} c_{6} s_{1} s_{2}^{2} s_{4} + 3143 c_{3} s_{1} s_{2}^{2} s_{4} - 1674 s_{1} s_{2}^{2} s_{3} s_{5} s_{6} - 128 s_{1} s_{2}^{2} s_{3}}{10000}</title>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-28T18:59:19.279993</dc:date>
+    <dc:date>2026-11-28T19:04:53.125538</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,22 +21,22 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 84.75
-L 600 84.75
-L 600 0
-L 0 0
-L 0 84.75
+   <path d="M -0 82.74375
+L 511.38 82.74375
+L 511.38 0
+L -0 0
+L -0 82.74375
 z
 " style="fill: none"/>
   </g>
   <g id="line2d_1">
-   <path d="M 45.75 63.75
-L 554.25 63.75
+   <path d="M 1.44 60.496875
+L 509.94 60.496875
 " style="fill: none; stroke: #1f2328; stroke-linecap: square"/>
   </g>
   <g id="text_1">
    <!-- $- 1674 c_{1} c_{2} c_{3} s_{5} s_{6} + 128 c_{1} c_{2} c_{3} + 1674 c_{1} c_{2} c_{4} c_{5} s_{3} s_{6} + 1674 c_{1} c_{2} c_{6} s_{3} s_{4} + 3143 c_{1} c_{2} s_{3} s_{4}$ -->
-   <g style="fill: #1f2328" transform="translate(53.22 13.81125) scale(0.12 -0.12)">
+   <g style="fill: #1f2328" transform="translate(8.91 10.558125) scale(0.12 -0.12)">
     <defs>
      <path id="DejaVuSans-2212" d="M 678 2272
 L 4684 2272
@@ -384,7 +384,7 @@ z
   </g>
   <g id="text_2">
    <!-- $+ 1674 c_{2}^{2} c_{3} c_{4} c_{5} s_{1} s_{6} + 1674 c_{2}^{2} c_{3} c_{6} s_{1} s_{4} + 3143 c_{2}^{2} c_{3} s_{1} s_{4} - 1674 c_{2}^{2} s_{1} s_{3} s_{5} s_{6} - 128 c_{2}^{2} s_{1} s_{3}$ -->
-   <g style="fill: #1f2328" transform="translate(52.5 33.03) scale(0.12 -0.12)">
+   <g style="fill: #1f2328" transform="translate(8.19 29.776875) scale(0.12 -0.12)">
     <use xlink:href="#DejaVuSans-2b" transform="translate(0 0.765625)"/>
     <use xlink:href="#DejaVuSans-31" transform="translate(83.789062 0.765625)"/>
     <use xlink:href="#DejaVuSans-36" transform="translate(147.412109 0.765625)"/>
@@ -464,7 +464,7 @@ z
   </g>
   <g id="text_3">
    <!-- $+ 1674 c_{3} c_{4} c_{5} s_{1} s_{2}^{2} s_{6} + 1674 c_{3} c_{6} s_{1} s_{2}^{2} s_{4} + 3143 c_{3} s_{1} s_{2}^{2} s_{4} - 1674 s_{1} s_{2}^{2} s_{3} s_{5} s_{6} - 128 s_{1} s_{2}^{2} s_{3}$ -->
-   <g style="fill: #1f2328" transform="translate(53.4 51.78) scale(0.12 -0.12)">
+   <g style="fill: #1f2328" transform="translate(9.09 48.526875) scale(0.12 -0.12)">
     <use xlink:href="#DejaVuSans-2b" transform="translate(0 0.765625)"/>
     <use xlink:href="#DejaVuSans-31" transform="translate(83.789062 0.765625)"/>
     <use xlink:href="#DejaVuSans-36" transform="translate(147.412109 0.765625)"/>
@@ -544,7 +544,7 @@ z
   </g>
   <g id="text_4">
    <!-- $10000$ -->
-   <g style="fill: #1f2328" transform="translate(280.86 82.06125) scale(0.12 -0.12)">
+   <g style="fill: #1f2328" transform="translate(236.55 78.808125) scale(0.12 -0.12)">
     <defs>
      <path id="DejaVuSans-30" d="M 2034 4250
 Q 1547 4250 1301 3770

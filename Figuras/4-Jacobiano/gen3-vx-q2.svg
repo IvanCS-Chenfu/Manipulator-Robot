@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="800px" height="66pt" viewBox="0 0 800 66" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>\frac{c_{1} \cdot \left(1674 c_{2} c_{4} c_{6} + 3143 c_{2} c_{4} - 1674 c_{2} c_{5} s_{4} s_{6} + 4208 c_{2} - 1674 c_{3} c_{4} c_{5} s_{2} s_{6} - 1674 c_{3} c_{6} s_{2} s_{4} - 3143 c_{3} s_{2} s_{4} + 1674 s_{2} s_{3} s_{5} s_{6} + 128 s_{2} s_{3}\right)}{10000}</title>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="436.38pt" height="63.99375pt" viewBox="0 0 436.38 63.99375" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>\frac{c_{1} \cdot \left(1674 c_{2} c_{4} c_{6} + 3143 c_{2} c_{4} - 1674 c_{2} c_{5} s_{4} s_{6} + 4208 c_{2} - 1674 c_{3} c_{4} c_{5} s_{2} s_{6} - 1674 c_{3} c_{6} s_{2} s_{4} - 3143 c_{3} s_{2} s_{4} + 1674 s_{2} s_{3} s_{5} s_{6} + 128 s_{2} s_{3}\right)}{10000}</title>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-28T18:59:18.259264</dc:date>
+    <dc:date>2026-11-28T19:04:52.112574</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,22 +21,22 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 66
-L 600 66
-L 600 0
+   <path d="M 0 63.99375
+L 436.38 63.99375
+L 436.38 0
 L 0 0
-L 0 66
+L 0 63.99375
 z
 " style="fill: none"/>
   </g>
   <g id="line2d_1">
-   <path d="M 83.25 45
-L 516.75 45
+   <path d="M 1.44 41.746875
+L 434.94 41.746875
 " style="fill: none; stroke: #1f2328; stroke-linecap: square"/>
   </g>
   <g id="text_1">
    <!-- $c_{1} \cdot (1674 c_{2} c_{4} c_{6} + 3143 c_{2} c_{4} - 1674 c_{2} c_{5} s_{4} s_{6} + 4208 c_{2} - 1674 c_{3} c_{4} c_{5} s_{2} s_{6}$ -->
-   <g style="fill: #1f2328" transform="translate(90.12 13.81125) scale(0.12 -0.12)">
+   <g style="fill: #1f2328" transform="translate(8.31 10.558125) scale(0.12 -0.12)">
     <defs>
      <path id="DejaVuSans-Oblique-63" d="M 3431 3366
 L 3316 2797
@@ -413,7 +413,7 @@ z
   </g>
   <g id="text_2">
    <!-- $- 1674 c_{3} c_{6} s_{2} s_{4} - 3143 c_{3} s_{2} s_{4} + 1674 s_{2} s_{3} s_{5} s_{6} + 128 s_{2} s_{3})$ -->
-   <g style="fill: #1f2328" transform="translate(135.24 32.56125) scale(0.12 -0.12)">
+   <g style="fill: #1f2328" transform="translate(53.43 29.308125) scale(0.12 -0.12)">
     <defs>
      <path id="DejaVuSans-29" d="M 513 4856
 L 1013 4856
@@ -479,7 +479,7 @@ z
   </g>
   <g id="text_3">
    <!-- $10000$ -->
-   <g style="fill: #1f2328" transform="translate(280.86 63.31125) scale(0.12 -0.12)">
+   <g style="fill: #1f2328" transform="translate(199.05 60.058125) scale(0.12 -0.12)">
     <use xlink:href="#DejaVuSans-31" transform="translate(0 0.78125)"/>
     <use xlink:href="#DejaVuSans-30" transform="translate(63.623047 0.78125)"/>
     <use xlink:href="#DejaVuSans-30" transform="translate(127.246094 0.78125)"/>
