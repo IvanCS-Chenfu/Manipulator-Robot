@@ -1,0 +1,14 @@
+﻿Calculadora de matriz — SCARA RRP — MCD DH1/DH2
+"Edita la columna Valor; ángulos en rad y variable prismática en m; la matriz se recalcula mediante las fórmulas simbólicas de la wiki."
+
+Articulación;Valor
+q1;0,35
+q2;-0,60
+s3;0,08
+
+Matriz homogénea T(q)
+Fila;Columna 1;Columna 2;Columna 3;Columna 4
+1;=-SIN($B$5)*SIN($B$6) + COS($B$5)*COS($B$6);=-SIN($B$5)*COS($B$6) - SIN($B$6)*COS($B$5);=0;=-SIN($B$5)*SIN($B$6)/4 + COS($B$5)*COS($B$6)/4 + COS($B$5)/4
+2;=SIN($B$5)*COS($B$6) + SIN($B$6)*COS($B$5);=-SIN($B$5)*SIN($B$6) + COS($B$5)*COS($B$6);=0;=SIN($B$5)*COS($B$6)/4 + SIN($B$5)/4 + SIN($B$6)*COS($B$5)/4
+3;=0;=0;=1;=-$B$7
+4;=0;=0;=0;=1

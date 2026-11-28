@@ -1,0 +1,16 @@
+﻿Calculadora de matriz — SCARA RRP — Jacobiano
+"Edita la columna Valor; ángulos en rad y variable prismática en m; la matriz se recalcula mediante las fórmulas simbólicas de la wiki."
+
+Articulación;Valor
+q1;0,35
+q2;-0,60
+s3;0,08
+
+Jacobiano geométrico J(q)
+Componente;q1;q2;s3
+v_x;=-SIN($B$5)*COS($B$6)/4 - SIN($B$5)/4 - SIN($B$6)*COS($B$5)/4;=-SIN($B$5)*COS($B$6)/4 - SIN($B$6)*COS($B$5)/4;=0
+v_y;=-SIN($B$5)*SIN($B$6)/4 + COS($B$5)*COS($B$6)/4 + COS($B$5)/4;=-SIN($B$5)*SIN($B$6)/4 + COS($B$5)*COS($B$6)/4;=0
+v_z;=0;=0;=-1
+ω_x;=0;=0;=0
+ω_y;=0;=0;=0
+ω_z;=SIN($B$5)^2 + COS($B$5)^2;=-(-SIN($B$6)^2 - COS($B$6)^2)*SIN($B$5)^2 + (SIN($B$6)^2 + COS($B$6)^2)*COS($B$5)^2;=0
