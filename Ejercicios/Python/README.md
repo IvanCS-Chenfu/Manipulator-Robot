@@ -7,6 +7,7 @@ Este ejemplo genera diagramas 3D de los marcos asignados con las convenciones DH
 - Python 3.10 o posterior.
 - NumPy 1.23 o posterior.
 - Matplotlib 3.6 o posterior.
+- SymPy 1.12 o posterior para los cálculos simbólicos de Jacobianos.
 
 Desde la carpeta `repo/Ejercicios/Python`:
 
@@ -29,6 +30,12 @@ Robots disponibles: `scara`, `ur5e` y `gen3`. Métodos: `dh1` y `dh2`. Las vista
 El programa contiene parámetros nominales explícitos y no abre ni interpreta archivos URDF. Los datos del UR5e proceden de la tabla cinemática publicada por Universal Robots; los del Gen3, de la tabla de DH clásica para la muñeca esférica de 7 DoF de su guía de usuario. El SCARA RRP es el modelo didáctico definido en este proyecto, con dos eslabones de 250 mm. La vista DH2 se genera con las transformaciones modificadas de Craig a partir de los parámetros del mismo modelo; conserva la pose del efector, aunque cambien los marcos intermedios.
 
 Las vistas son esquemas de ejes y longitudes cinemáticas. No representan la carcasa, las dimensiones exteriores ni la calibración particular de una unidad física. En el SCARA, el recorrido prismático positivo baja, por lo que la coordenada DH se define como `d3 = -s3`.
+
+## Jacobianos del apartado 4
+
+En [`4-Jacobiano`](4-Jacobiano/README.md) se incluyen doce programas independientes: diferenciación de la cinemática directa, método geométrico, propagación de velocidades y diferencias finitas, para SCARA RRP, UR5e y Kinova Gen3. Los tres primeros mantienen las variables articulares simbólicas; diferencias finitas usa configuraciones de referencia y perturba un joint por vez para imprimir todas las columnas de la matriz.
+
+Los programas usan las mismas tablas DH1 de esta wiki y expresan el Jacobiano geométrico en la base, con filas `[vx, vy, vz, wx, wy, wz]`. El código y la explicación se describen en [4.1, construcción del Jacobiano](https://github.com/IvanCS-Chenfu/Manipulator-Robot/wiki/Cinematica-y-restricciones#s4-1) y [4.2, diferencias finitas](https://github.com/IvanCS-Chenfu/Manipulator-Robot/wiki/Cinematica-y-restricciones#s4-2).
 
 Fuentes de parámetros:
 
