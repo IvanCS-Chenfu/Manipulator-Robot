@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="14.88pt" height="14.49375pt" viewBox="0 0 14.88 14.49375" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>s_{1}</title>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="800px" height="29.25pt" viewBox="0 0 800 29.25" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>s_{1}</title>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-28T13:16:58.348456</dc:date>
+    <dc:date>2026-11-28T18:59:32.478405</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,61 +21,61 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 14.49375
-L 14.88 14.49375
-L 14.88 0
-L 0 0
-L 0 14.49375
+   <path d="M 0 29.25 
+L 600 29.25 
+L 600 0 
+L 0 0 
+L 0 29.25 
 z
 " style="fill: none"/>
   </g>
   <g id="text_1">
    <!-- $s_{1}$ -->
-   <g style="fill: #1f2328" transform="translate(1.44 10.558125) scale(0.12 -0.12)">
+   <g style="fill: #1f2328" transform="translate(294 9.31125) scale(0.12 -0.12)">
     <defs>
-     <path id="DejaVuSans-Oblique-73" d="M 3200 3397
-L 3091 2853
-Q 2863 2978 2609 3040
-Q 2356 3103 2088 3103
-Q 1634 3103 1373 2948
-Q 1113 2794 1113 2528
-Q 1113 2219 1719 2053
-Q 1766 2041 1788 2034
-L 1972 1978
-Q 2547 1819 2739 1644
-Q 2931 1469 2931 1166
-Q 2931 609 2489 259
-Q 2047 -91 1331 -91
-Q 1053 -91 747 -37
-Q 441 16 72 128
-L 184 722
-Q 500 559 806 475
-Q 1113 391 1394 391
-Q 1816 391 2080 572
-Q 2344 753 2344 1031
-Q 2344 1331 1650 1516
-L 1591 1531
-L 1394 1581
-Q 956 1697 753 1886
-Q 550 2075 550 2369
-Q 550 2928 970 3256
-Q 1391 3584 2113 3584
-Q 2397 3584 2667 3537
-Q 2938 3491 3200 3397
+     <path id="DejaVuSans-Oblique-73" d="M 3200 3397 
+L 3091 2853 
+Q 2863 2978 2609 3040 
+Q 2356 3103 2088 3103 
+Q 1634 3103 1373 2948 
+Q 1113 2794 1113 2528 
+Q 1113 2219 1719 2053 
+Q 1766 2041 1788 2034 
+L 1972 1978 
+Q 2547 1819 2739 1644 
+Q 2931 1469 2931 1166 
+Q 2931 609 2489 259 
+Q 2047 -91 1331 -91 
+Q 1053 -91 747 -37 
+Q 441 16 72 128 
+L 184 722 
+Q 500 559 806 475 
+Q 1113 391 1394 391 
+Q 1816 391 2080 572 
+Q 2344 753 2344 1031 
+Q 2344 1331 1650 1516 
+L 1591 1531 
+L 1394 1581 
+Q 956 1697 753 1886 
+Q 550 2075 550 2369 
+Q 550 2928 970 3256 
+Q 1391 3584 2113 3584 
+Q 2397 3584 2667 3537 
+Q 2938 3491 3200 3397 
 z
 " transform="scale(0.015625)"/>
-     <path id="DejaVuSans-31" d="M 794 531
-L 1825 531
-L 1825 4091
-L 703 3866
-L 703 4441
-L 1819 4666
-L 2450 4666
-L 2450 531
-L 3481 531
-L 3481 0
-L 794 0
-L 794 531
+     <path id="DejaVuSans-31" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
 z
 " transform="scale(0.015625)"/>
     </defs>
