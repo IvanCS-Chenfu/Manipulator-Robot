@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Ejes paralelos del UR5e y ausencia de muñeca esférica</title>
+  <desc id="desc">Esquema didáctico: J2, J3 y J4 tienen ejes paralelos y los eslabones se mueven en un plano; J4 y J6 también pueden ser paralelos en la postura indicada, pero están separados por d5, así que no concurren.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24445f"/></marker>
+    <marker id="dim" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#b13c38"/></marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#183044}.title{font-size:27px;font-weight:700}.subtitle{font-size:18px;font-weight:700}.label{font-size:16px}.small{font-size:14px}.axis{stroke:#b13c38;stroke-width:4}.link{stroke:#24445f;stroke-width:13;stroke-linecap:round}.joint{fill:#f2b84b;stroke:#183044;stroke-width:3}.guide{stroke:#547a95;stroke-width:2;stroke-dasharray:8 7}.panel{fill:#f5f8fa;stroke:#c7d4dd;stroke-width:2}.note{fill:#eaf2f6;stroke:#a8c0ce;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="#fff"/>
+  <text x="40" y="48" class="title">UR5e: paralelismo del brazo y ejes de muñeca separados</text>
+  <rect x="35" y="75" width="710" height="525" rx="16" class="panel"/>
+  <text x="62" y="112" class="subtitle">Vista lateral esquemática: J2–J4 se proyectan en el mismo plano</text>
+  <text x="65" y="152" class="small">Las flechas rojas representan ejes perpendiculares al plano (misma dirección).</text>
+  <line x1="110" y1="520" x2="660" y2="520" class="guide"/>
+  <text x="112" y="548" class="small">Plano de movimiento del hombro, codo y muñeca 1</text>
+  <line x1="160" y1="460" x2="365" y2="300" class="link"/>
+  <line x1="365" y1="300" x2="540" y2="370" class="link"/>
+  <line x1="540" y1="370" x2="650" y2="300" class="link"/>
+  <circle cx="160" cy="460" r="17" class="joint"/><circle cx="365" cy="300" r="17" class="joint"/><circle cx="540" cy="370" r="17" class="joint"/><circle cx="650" cy="300" r="17" class="joint"/>
+  <text x="128" y="430" class="label">J2</text><text x="337" y="267" class="label">J3</text><text x="512" y="342" class="label">J4</text><text x="654" y="282" class="label">J5/J6</text>
+  <line x1="160" y1="445" x2="160" y2="380" class="axis" marker-end="url(#arrow)"/>
+  <line x1="365" y1="285" x2="365" y2="220" class="axis" marker-end="url(#arrow)"/>
+  <line x1="540" y1="355" x2="540" y2="290" class="axis" marker-end="url(#arrow)"/>
+  <text x="170" y="390" class="small">z₁</text><text x="375" y="230" class="small">z₂ ∥ z₁</text><text x="550" y="300" class="small">z₃ ∥ z₂</text>
+  <rect x="85" y="565" width="610" height="20" rx="8" fill="#d9eaf1"/>
+  <text x="95" y="581" class="small">Proyección planar → sumas de proyecciones seno/coseno para las ramas del brazo</text>
+
+  <rect x="770" y="75" width="395" height="525" rx="16" class="panel"/>
+  <text x="798" y="112" class="subtitle">Por qué no hay centro esférico</text>
+  <text x="800" y="150" class="small">Postura q₅ = 0: los ejes z₃ (J4) y z₅ (J6)</text>
+  <text x="800" y="170" class="small">son paralelos, pero no están sobre la misma recta.</text>
+  <line x1="835" y1="260" x2="1100" y2="260" class="axis" marker-end="url(#arrow)"/>
+  <line x1="835" y1="390" x2="1100" y2="390" class="axis" marker-end="url(#arrow)"/>
+  <circle cx="855" cy="260" r="10" class="joint"/><circle cx="855" cy="390" r="10" class="joint"/>
+  <text x="865" y="245" class="label">J4: z₃</text><text x="865" y="422" class="label">J6: z₅ ∥ z₃</text>
+  <line x1="1010" y1="267" x2="1010" y2="383" stroke="#b13c38" stroke-width="3" marker-start="url(#dim)" marker-end="url(#dim)"/>
+  <text x="1024" y="330" class="label" fill="#b13c38">d₅ = 0,0997 m</text>
+  <text x="800" y="465" class="label">Ejes paralelos distintos</text>
+  <text x="800" y="490" class="label">⇒ no se cortan ⇒ no existe</text>
+  <text x="800" y="515" class="label">un centro común de muñeca.</text>
+  <rect x="797" y="540" width="345" height="42" rx="8" class="note"/>
+  <text x="812" y="566" class="small">Esquema conceptual; no está a escala.</text>
+</svg>

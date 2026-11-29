@@ -10,7 +10,7 @@ import uuid
 import xml.etree.ElementTree as ET
 import yaml
 
-from ament_index_python.packages import get_package_share_directory
+from ament_index_python.packages import get_package_prefix, get_package_share_directory
 
 ROBOTS = {'scara_rrp': ('scara_rrp.urdf', '0 0 0 0 0 0'),
           'ur5e': ('ur5e.urdf.xacro', '0 0 0 0 0 0'),
@@ -64,6 +64,13 @@ def main():
         ET.SubElement(joint_state_publisher, 'topic').text = (
             f'/world/empty/model/{robot}/joint_state'
         )
+        teleport = ET.SubElement(model_root, 'plugin', {
+            'filename': 'libmanipulator_gz_teleport.so',
+            'name': 'manipulator_mci::JointTeleport',
+        })
+        ET.SubElement(teleport, 'topic').text = (
+            f'/world/empty/model/{robot}/mci_joint_positions'
+        )
         pose_values = cfg.get('base_pose', [0.45, 0.0, 0.0, 0.0, 0.0, 3.14159265359])
         if len(pose_values) != 6:
             raise SystemExit('base_pose debe incluir x, y, z, roll, pitch, yaw')
@@ -71,11 +78,22 @@ def main():
         pose.text = ' '.join(f'{float(value):.12g}' for value in pose_values)
         model_root.insert(0, pose)
         world = ET.parse(Path(share) / 'worlds' / 'empty.sdf')
-        world.getroot().find('world').append(model_root)
+        world_element = world.getroot().find('world')
+        gravity = cfg.get('simulation_gravity')
+        if gravity is not None:
+            if len(gravity) != 3:
+                raise SystemExit('simulation_gravity debe contener tres componentes [gx, gy, gz]')
+            gravity_element = world_element.find('gravity')
+            if gravity_element is None:
+                gravity_element = ET.SubElement(world_element, 'gravity')
+            gravity_element.text = ' '.join(f'{float(value):.12g}' for value in gravity)
+        world_element.append(model_root)
         scene = Path(temp) / 'intro.sdf'
         world.write(scene, encoding='utf-8', xml_declaration=True)
         env = os.environ.copy()
         env['GZ_PARTITION'] = args.partition
+        plugin_prefix = Path(get_package_prefix('manipulator_gz_teleport')) / 'lib'
+        env['GZ_SIM_SYSTEM_PLUGIN_PATH'] = str(plugin_prefix) + os.pathsep + env.get('GZ_SIM_SYSTEM_PLUGIN_PATH', '')
         env['GZ_SIM_RESOURCE_PATH'] = os.pathsep.join(str(Path(share) / 'urdf' / 'vendor' / p) for p in ('ur_description', 'kortex_description', 'robotiq_description')) + os.pathsep + env.get('GZ_SIM_RESOURCE_PATH', '')
         gui_config = Path(share) / 'worlds' / 'gazebo_gui.config'
         gazebo_command = [gz, 'sim', '-r']

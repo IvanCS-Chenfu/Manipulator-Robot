@@ -28,7 +28,8 @@ def _launch_nodes(context):
 
     description = expanded_urdf(share, robot)
     selected_chain = chains[robot]
-    gazebo_partition = f"MCD_{robot}_{uuid.uuid4().hex[:8]}"
+    requested_partition = LaunchConfiguration("partition").perform(context).strip()
+    gazebo_partition = requested_partition or f"MCD_{robot}_{uuid.uuid4().hex[:8]}"
     headless = LaunchConfiguration("headless").perform(context).lower() in {"1", "true", "yes"}
     mcd_parameters = {
         "robot_description": description,
@@ -123,6 +124,11 @@ def generate_launch_description():
                 "headless",
                 default_value="false",
                 description="Ejecutar solo el servidor Gazebo, sin GUI ni RViz (útil en servidores)",
+            ),
+            DeclareLaunchArgument(
+                "partition",
+                default_value="",
+                description="Partición Gazebo; vacía genera una partición exclusiva para esta ejecución",
             ),
             OpaqueFunction(function=_launch_nodes),
         ]

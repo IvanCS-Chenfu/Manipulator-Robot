@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Desacoplamiento geométrico de una muñeca esférica</title>
+  <desc id="desc">A la izquierda, tres ejes de muñeca concurren en el centro W y un vector rígido va del centro a la herramienta. A la derecha se muestra la resta del vector rotado para calcular el centro de muñeca objetivo y resolver primero posición y después orientación.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24445f"/></marker>
+    <marker id="red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#bc4842"/></marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#183044}.title{font-size:27px;font-weight:700}.head{font-size:20px;font-weight:700}.label{font-size:17px}.small{font-size:15px}.eq{font-family:Georgia,serif;font-size:22px}.panel{fill:#f5f8fa;stroke:#c7d4dd;stroke-width:2}.axis{stroke-width:4}.link{stroke:#24445f;stroke-width:9;stroke-linecap:round}.tool{stroke:#13836d;stroke-width:9;stroke-linecap:round}.target{fill:#bc4842;stroke:#fff;stroke-width:3}.step{fill:#eaf2f6;stroke:#a8c0ce;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="#fff"/>
+  <text x="40" y="48" class="title">Desacoplar posición y orientación cuando los ejes concurren en W</text>
+  <rect x="35" y="78" width="505" height="570" rx="16" class="panel"/>
+  <text x="62" y="118" class="head">1. Geometría de muñeca esférica</text>
+  <text x="62" y="150" class="small">Los tres ejes rotacionales pasan por el mismo punto W.</text>
+  <line x1="130" y1="340" x2="465" y2="340" class="axis" stroke="#bc4842" marker-end="url(#red)"/>
+  <line x1="300" y1="500" x2="300" y2="180" class="axis" stroke="#3f7bba" marker-end="url(#arrow)"/>
+  <line x1="185" y1="450" x2="415" y2="225" class="axis" stroke="#6a9b52" marker-end="url(#arrow)"/>
+  <circle cx="300" cy="340" r="13" fill="#f2b84b" stroke="#183044" stroke-width="3"/>
+  <text x="315" y="368" class="label">W</text>
+  <text x="440" y="325" class="small">eje J5</text><text x="310" y="190" class="small">eje J6</text><text x="395" y="220" class="small">eje J7</text>
+  <line x1="300" y1="340" x2="440" y2="205" class="tool" marker-end="url(#arrow)"/>
+  <circle cx="440" cy="205" r="9" fill="#13836d"/>
+  <text x="375" y="180" class="label">E</text>
+  <text x="62" y="548" class="label">Girar J5–J7 cambia la orientación</text>
+  <text x="62" y="574" class="label">sin trasladar W.</text>
+  <text x="62" y="614" class="small">El brazo posiciona W; la muñeca orienta E.</text>
+
+  <rect x="565" y="78" width="600" height="570" rx="16" class="panel"/>
+  <text x="592" y="118" class="head">2. Ejemplo numérico de desacoplamiento</text>
+  <text x="592" y="155" class="label">Pose objetivo de la herramienta:</text>
+  <text x="612" y="191" class="eq">p*ₑ = (0,50; 0,10; 0,40) m</text>
+  <text x="612" y="226" class="eq">R*ₑ = Rz(90°),   r₍WE₎ᴱ = (0; 0; 0,10) m</text>
+  <rect x="595" y="252" width="535" height="110" rx="10" class="step"/>
+  <text x="615" y="285" class="label">Primero rota el offset fijo a la orientación objetivo:</text>
+  <text x="635" y="323" class="eq">R*ₑ r₍WE₎ᴱ = (0; 0; 0,10) m</text>
+  <text x="592" y="401" class="label">Después resta ese vector a la posición objetivo:</text>
+  <text x="612" y="442" class="eq">p*ᵂ = p*ₑ − R*ₑ r₍WE₎ᴱ</text>
+  <text x="655" y="480" class="eq">= (0,50; 0,10; 0,30) m</text>
+  <rect x="595" y="510" width="535" height="112" rx="10" fill="#edf7f3" stroke="#9dc9bb" stroke-width="1.5"/>
+  <text x="615" y="543" class="label">Etapa A: resolver el brazo para colocar W en p*ᵂ.</text>
+  <text x="615" y="575" class="label">Etapa B: resolver J5–J7 para alcanzar R*ₑ.</text>
+  <text x="615" y="605" class="small">Finalmente, comprobar la pose completa con el MCD.</text>
+</svg>

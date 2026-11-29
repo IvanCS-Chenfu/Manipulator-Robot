@@ -1,6 +1,6 @@
-# Trabajo Final: MCD y Jacobiano desde URDF
+# Trabajo Final: cinemática desde URDF
 
-Workspace ROS 2 para seleccionar uno de los URDF incluidos, construir la cadena articular, calcular el MCD con DH1 o DH2, obtener el Jacobiano geométrico en línea y visualizar los marcos calculados.
+Workspace ROS 2 para seleccionar uno de los URDF incluidos, construir la cadena articular y demostrar MCD, Jacobiano y MCI en Gazebo/RViz2. El MCI ofrece soluciones geométrica, analítica cerrada o desacoplada según el brazo, además de pseudoinversa y DLS para los tres modelos.
 
 ## Contenido actual
 
@@ -12,6 +12,8 @@ Workspace ROS 2 para seleccionar uno de los URDF incluidos, construir la cadena 
 - `mcd_frames`: nodo ROS 2 que lee `sensor_msgs/JointState`, calcula los marcos y publica `visualization_msgs/MarkerArray`.
 - `manipulator_jacobian`: nodo ROS 2 que calcula el Jacobiano en la configuración recibida y publica la matriz numérica `6×n` en `/manipulator/jacobian` como `std_msgs/Float64MultiArray`.
 - `mcd.launch.py`: abre Gazebo e inicia el puente de estados, los nodos MCD y Jacobiano y RViz2.
+- `manipulator_mci`: calcula una configuración objetivo desde un YAML por robot y método, verifica el residuo con FK y envía una orden directa de salto.
+- `manipulator_gz_teleport`: sistema Gazebo que aplica y mantiene las posiciones articulares recibidas, sin crear una trayectoria.
 
 Los marcadores se publican en el marco configurado `mcd_world`; su posición procede del MCD y de `base_pose`. El launch publica un transformado identidad de `world` a `mcd_world` para que RViz2 tenga un marco fijo válido. El nodo MCD no consume `/tf`, `/tf_static` ni transformaciones del URDF: calcula los sistemas de referencia con el URDF y las posiciones articulares que Gazebo publica.
 
@@ -47,7 +49,7 @@ source install/setup.bash
 ros2 launch manipulator_mcd mcd.launch.py
 ```
 
-El launch inicia Gazebo, el puente que convierte el estado articular de Gazebo a `/joint_states`, el nodo MCD, el nodo Jacobiano y RViz2. En `src/manipulator_mcd/config/mcd.yaml`, cambia `robot` a `scara_rrp`, `ur5e` o `kinova_gen3` para elegir el brazo. El Jacobiano se calcula al recibir cada estado articular y queda disponible en `/manipulator/jacobian`.
+El launch MCD inicia Gazebo, el puente que convierte el estado articular de Gazebo a `/joint_states`, el nodo MCD, el nodo Jacobiano y RViz2. El launch MCI inicia ese mismo flujo de observación, calcula la configuración y la teletransporta instantáneamente; sus YAML mantienen la escena estática para la captura. En `src/manipulator_mcd/config/mcd.yaml`, cambia `robot` a `scara_rrp`, `ur5e` o `kinova_gen3` para elegir el brazo. El Jacobiano se calcula al recibir cada estado articular y queda disponible en `/manipulator/jacobian`.
 
 Para ejecutar Gazebo sin interfaz gráfica ni RViz (por ejemplo, en un servidor):
 
@@ -68,3 +70,15 @@ La convención puede cambiarse en ejecución sin reiniciar Gazebo:
 ```bash
 ros2 param set /mcd_frames dh_convention dh2
 ```
+
+## MCI: seleccionar robot, método y objetivo
+
+El paquete `manipulator_mci` trae un YAML estructural por robot (`mci.yaml`, `mci_ur5e.yaml` y `mci_gen3.yaml`) y dos YAML numéricos por brazo (`pinv` y `dls`). Los objetivos se expresan como `[x, y, z, roll, pitch, yaw]` respecto a `base_link`; las posiciones usan metros y la orientación radianes. El método estructural predeterminado es geométrico para SCARA, analítico para UR5e y desacoplado para Gen3. Las capturas estáticas resultantes están en `repo/Figuras/13-Trabajo_Final/MCI/`.
+
+```bash
+ros2 launch manipulator_mci mci.launch.py \
+  config:="$(ros2 pkg prefix manipulator_mci)/share/manipulator_mci/config/mci_gen3.yaml" \
+  headless:=true
+```
+
+Cambia el archivo de `config` para ejecutar otro brazo o comparar métodos. La opción `headless:=true` valida el salto sin GUI; omítela para abrir Gazebo y RViz2. No hay interpolación ni vídeo en este recurso.
