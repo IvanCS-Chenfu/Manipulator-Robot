@@ -29,6 +29,7 @@ def _launch_nodes(context):
     description = expanded_urdf(share, robot)
     selected_chain = chains[robot]
     gazebo_partition = f"MCD_{robot}_{uuid.uuid4().hex[:8]}"
+    headless = LaunchConfiguration("headless").perform(context).lower() in {"1", "true", "yes"}
     mcd_parameters = {
         "robot_description": description,
         "base_link": selected_chain["base_link"],
@@ -41,12 +42,15 @@ def _launch_nodes(context):
         "axis_length": config.get("axis_length", 0.12),
     }
     scene_executable = prefix / "lib" / "manipulator_mcd" / "scene"
-    return [
+    scene_command = [
+        sys.executable, str(scene_executable), "--config", str(config_path),
+        "--partition", gazebo_partition,
+    ]
+    if headless:
+        scene_command.append("--headless")
+    actions = [
         ExecuteProcess(
-            cmd=[
-                sys.executable, str(scene_executable), "--config", str(config_path),
-                "--partition", gazebo_partition,
-            ],
+            cmd=scene_command,
             output="screen",
         ),
         Node(
@@ -68,9 +72,25 @@ def _launch_nodes(context):
             output="screen",
             parameters=[mcd_parameters],
         ),
+        Node(
+            package="manipulator_jacobian",
+            executable="jacobian",
+            name="jacobian",
+            prefix=sys.executable,
+            output="screen",
+            parameters=[{
+                "robot_description": description,
+                "base_link": selected_chain["base_link"],
+                "tip_link": selected_chain["tip_link"],
+                "joint_state_topic": config.get("joint_state_topic", "/joint_states"),
+                "jacobian_topic": config.get("jacobian_topic", "/manipulator/jacobian"),
+            }],
+        ),
+    ]
+    if not headless:
         # Marco fijo auxiliar de visualización. Es identidad y no procede del URDF;
         # RViz recibe la geometría articular únicamente como MarkerArray del MCD.
-        Node(
+        actions.append(Node(
             package="tf2_ros",
             executable="static_transform_publisher",
             name="mcd_world_frame",
@@ -79,15 +99,15 @@ def _launch_nodes(context):
                 "--child-frame-id", str(config.get("frame_id", "mcd_world")),
             ],
             output="screen",
-        ),
-        Node(
+        ))
+        actions.append(Node(
             package="rviz2",
             executable="rviz2",
             name="rviz2_mcd",
             arguments=["-d", str(share / "rviz" / "mcd_frames.rviz")],
             output="screen",
-        ),
-    ]
+        ))
+    return actions
 
 
 def generate_launch_description():
@@ -98,6 +118,11 @@ def generate_launch_description():
                 "config",
                 default_value=str(Path(share) / "config" / "mcd.yaml"),
                 description="Robot, cadena base-efector y parámetros de visualización del MCD",
+            ),
+            DeclareLaunchArgument(
+                "headless",
+                default_value="false",
+                description="Ejecutar solo el servidor Gazebo, sin GUI ni RViz (útil en servidores)",
             ),
             OpaqueFunction(function=_launch_nodes),
         ]

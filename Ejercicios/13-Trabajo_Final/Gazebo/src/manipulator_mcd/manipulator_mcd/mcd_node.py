@@ -14,7 +14,7 @@ from sensor_msgs.msg import JointState
 from visualization_msgs.msg import Marker, MarkerArray
 
 from .dh import build_dh_chain, forward_kinematics
-from .urdf_graph import build_kinematic_graph
+from manipulator_core.urdf_graph import build_kinematic_graph
 
 
 class MCDFramesNode(Node):

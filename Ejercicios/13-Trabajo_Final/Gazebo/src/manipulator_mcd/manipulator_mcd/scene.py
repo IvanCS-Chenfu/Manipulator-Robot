@@ -33,6 +33,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--config', required=True)
     parser.add_argument('--partition', default=f'MCD_scene_{uuid.uuid4().hex[:8]}')
+    parser.add_argument('--headless', action='store_true', help='Ejecuta solo el servidor de Gazebo, sin GUI')
     args = parser.parse_args()
     share = get_package_share_directory('manipulator_mcd')
     cfg = yaml.safe_load(Path(args.config).read_text(encoding='utf-8')) or {}
@@ -77,8 +78,13 @@ def main():
         env['GZ_PARTITION'] = args.partition
         env['GZ_SIM_RESOURCE_PATH'] = os.pathsep.join(str(Path(share) / 'urdf' / 'vendor' / p) for p in ('ur_description', 'kortex_description', 'robotiq_description')) + os.pathsep + env.get('GZ_SIM_RESOURCE_PATH', '')
         gui_config = Path(share) / 'worlds' / 'gazebo_gui.config'
+        gazebo_command = [gz, 'sim', '-r']
+        if args.headless:
+            gazebo_command.append('-s')
+        else:
+            gazebo_command.extend(['--gui-config', str(gui_config)])
         gazebo = subprocess.Popen(
-            [gz, 'sim', '-r', '--gui-config', str(gui_config), str(scene)],
+            [*gazebo_command, str(scene)],
             env=env,
             start_new_session=True,
         )

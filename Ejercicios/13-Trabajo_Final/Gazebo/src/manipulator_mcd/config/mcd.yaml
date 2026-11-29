@@ -3,6 +3,7 @@ robot: ur5e  # scara_rrp, ur5e o kinova_gen3
 dh_convention: dh1  # dh1 o dh2; puede cambiarse en ejecución con ros2 param set
 joint_state_topic: /joint_states
 marker_topic: /mcd/frames
+jacobian_topic: /manipulator/jacobian
 frame_id: mcd_world
 # Pose base del robot en la escena Gazebo: x, y, z (m), roll, pitch, yaw (rad).
 base_pose: [0.45, 0.0, 0.76, 0.0, 0.0, 3.14159265359]

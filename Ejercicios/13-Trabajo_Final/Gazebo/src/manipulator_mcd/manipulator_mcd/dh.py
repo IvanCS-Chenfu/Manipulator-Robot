@@ -8,7 +8,7 @@ from typing import Mapping
 
 import numpy as np
 
-from .urdf_graph import KinematicGraph, JointSpec
+from manipulator_core.urdf_graph import KinematicGraph, joint_motion
 
 
 @dataclass(frozen=True)
@@ -153,29 +153,6 @@ def direct_urdf_fk(graph: KinematicGraph, positions: Mapping[str, float]) -> np.
         if joint.kind == "fixed":
             continue
         q = positions[joint.name]
-        motion = _joint_motion(joint, q)
+        motion = joint_motion(joint, q)
         transform = transform @ motion
     return transform
-
-
-def _joint_motion(joint: JointSpec, q: float) -> np.ndarray:
-    if joint.kind in {"revolute", "continuous"}:
-        x, y, z = joint.axis
-        c, s = cos(q), sin(q)
-        one_c = 1.0 - c
-        rotation = np.array(
-            [
-                [c + x * x * one_c, x * y * one_c - z * s, x * z * one_c + y * s],
-                [y * x * one_c + z * s, c + y * y * one_c, y * z * one_c - x * s],
-                [z * x * one_c - y * s, z * y * one_c + x * s, c + z * z * one_c],
-            ],
-            dtype=float,
-        )
-        result = np.eye(4)
-        result[:3, :3] = rotation
-        return result
-    if joint.kind == "prismatic":
-        result = np.eye(4)
-        result[:3, 3] = joint.axis * q
-        return result
-    return np.eye(4)

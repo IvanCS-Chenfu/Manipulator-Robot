@@ -19,5 +19,7 @@
   <exec_depend>manipulator_gz_joint_state_bridge</exec_depend>
   <exec_depend>python3-yaml</exec_depend>
   <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>manipulator_core</exec_depend>
+  <exec_depend>manipulator_jacobian</exec_depend>
   <export><build_type>ament_python</build_type></export>
 </package>
