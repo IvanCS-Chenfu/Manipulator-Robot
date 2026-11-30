@@ -26,6 +26,18 @@ Usa `mci_ur5e.yaml` o `mci_gen3.yaml` para los otros modelos. Para repetir la co
 
 `mci.launch.py` inicia el mundo didáctico, el puente de estados articulares, el plugin de salto y el nodo MCI. No lanza el nodo MCD/Jacobiano ni RViz. El plugin aplica un salto y mantiene las juntas en el objetivo; los YAML MCI ponen la gravedad a cero para conservar la pose durante la captura. Las capturas estáticas de los tres robots están en `Figuras/3-MCI/`. Cada robot tiene configuraciones de pseudoinversa y DLS para comparar el error y las iteraciones frente al método estructural. Este recurso no incluye vídeo ni interpolación.
 
+## Hojas de cálculo CSV
+
+Los CSV de `Figuras/3-MCI/` separan dos tipos de material. Los métodos geométrico SCARA, analítico UR5e y el centro de muñeca del Gen3 tienen fórmulas de hoja de cálculo que recalculan al editar la pose. Hay además seis hojas iterativas, una para cada combinación de robot y `pinv`/`dls`: cada una despliega ocho actualizaciones de FK, error de pose, Jacobiano, incremento articular y nueva configuración. La pseudoinversa se escribe con ecuaciones normales (y en forma de espacio de tarea para Gen3); requiere rango completo, por eso las semillas de los YAML `*_pinv.yaml` evitan singularidades exactas. Cerca de una singularidad las ecuaciones normales pueden estar mal condicionadas. DLS añade `λ²I` a la matriz que se invierte y amortigua ese efecto.
+
+El CSV `mci-gen3-desacoplado-iteraciones.csv` es una traza numérica completa, no una calculadora: registra las iteraciones para colocar el centro de muñeca y, a continuación, las de orientación. Usa la pose/tolerancias de `mci_gen3.yaml` y una semilla distinta tomada de `mci_gen3_dls.yaml`, porque la semilla de captura del desacoplo ya estaba en el objetivo y no producía actualizaciones visibles. Para regenerar los CSV desde los YAML, ejecuta el script desde `repo/Ejercicios/3-MCI/`:
+
+```bash
+python3 tools/generar_csv.py
+```
+
+Las hojas iterativas son demostraciones pedagógicas sin límites articulares ni búsqueda lineal; el nodo ROS 2 aplica ambos y verifica la pose desde `/joint_states`.
+
 ## Validación de esta entrega
 
 El workspace propio del apartado contiene `manipulator_mci`, `manipulator_gz_teleport`, `manipulator_gz_joint_state_bridge` y `manipulator_gz_scene`. El nodo usa los modelos DH1 explícitos del paquete, calcula la solución y la envía al plugin de salto. Después compara la pose DH1 calculada con el objetivo a partir de los joints recibidos en `/joint_states`; no procesa el URDF. La extracción automática desde URDF queda reservada al Trabajo Final.

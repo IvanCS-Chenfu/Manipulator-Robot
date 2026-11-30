@@ -1,6 +1,7 @@
 robot: ur5e
 simulation_gravity: [0.0, 0.0, 0.0]  # escena estática: la pose final no deriva por gravedad
 method: analytic  # también se pueden seleccionar pinv o dls
+branch_index: 0  # rama analítica con codo arriba para la captura didáctica
 target_pose: [0.7545353003, 0.3728383955, 0.1567653842, 1.5130399270, -0.2170275531, 2.7563742859]
 seed: {shoulder_pan_joint: 0.0, shoulder_lift_joint: 0.0, elbow_joint: 0.0, wrist_1_joint: 0.0, wrist_2_joint: 0.0, wrist_3_joint: 0.0}
 position_tolerance: 0.0001

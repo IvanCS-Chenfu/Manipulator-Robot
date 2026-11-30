@@ -3,7 +3,7 @@ robot: scara_rrp  # scara_rrp, ur5e, kinova_gen3
 simulation_gravity: [0.0, 0.0, 0.0]  # escena estática: la pose final no deriva por gravedad
 method: pinv
 target_pose: [0.46053049700144255, 0.0, -0.10, 0.0, 0.0, -0.4]  # x,y,z (m), roll,pitch,yaw (rad), marco base_link
-seed: {joint1: 0.0, joint2: 0.0, joint3: 0.0}
+seed: {joint1: 0.2, joint2: -0.5, joint3: 0.1}
 link_1: 0.25
 link_2: 0.25
 z_at_zero: 0.0
