@@ -559,6 +559,238 @@ def gen3_decoupling_trace(config_name: str = "mci_gen3.yaml",
     save("mci-gen3-desacoplado-iteraciones.csv", rows)
 
 
+def gen3_decoupling_calculator(iterations: int = 10) -> None:
+    """Hoja editable del desacoplo aproximado: centra la muñeca y orienta q5…q7."""
+    config = yaml.safe_load((MODEL_SRC / "config" / "mci_gen3.yaml").read_text(encoding="utf-8"))
+    seed_config = yaml.safe_load((MODEL_SRC / "config" / "mci_gen3_dls.yaml").read_text(encoding="utf-8"))
+    model = get_model("kinova_gen3")
+    names = model.joint_names
+    q0 = [float(seed_config["seed"][name]) for name in names]
+    seed_state = dict(zip(names, q0))
+    axes = _joint_axes(model, seed_state)
+    wrist_center, _ = _least_squares_axis_intersection([axes[name] for name in names[-3:]])
+    seed_pose = model.fk(seed_state)
+    tool_offset = seed_pose[:3, :3].T @ (seed_pose[:3, 3] - wrist_center)
+    damping = float(config.get("damping", .05))
+    max_step = float(config.get("max_step", .25))
+    rows: list[list[object]] = [
+        ["Calculadora MCI — Kinova Gen3 — desacoplo iterativo editable"],
+        ["Edita x,y,z,roll,pitch,yaw: se recalculan centro, Jacobianos, incrementos y 10 pasos para posición y orientación."],
+        ["Entrada", "Valor"],
+        ["x objetivo (m)", config["target_pose"][0]], ["y objetivo (m)", config["target_pose"][1]],
+        ["z objetivo (m)", config["target_pose"][2]], ["roll objetivo (rad)", config["target_pose"][3]],
+        ["pitch objetivo (rad)", config["target_pose"][4]], ["yaw objetivo (rad)", config["target_pose"][5]],
+        ["damping λ", damping], ["max_step", max_step],
+        ["r_WE en X de herramienta (m)", float(tool_offset[0])],
+        ["r_WE en Y de herramienta (m)", float(tool_offset[1])],
+        ["r_WE en Z de herramienta (m)", float(tool_offset[2])],
+        ["q inicial (rad)", *q0], ["orden articular", *names], [],
+        ["R objetivo = Rz(yaw) Ry(pitch) Rx(roll)"], ["fila", "c1", "c2", "c3"],
+    ]
+
+    def col(number: int) -> str:
+        out = ""
+        while number:
+            number, remainder = divmod(number - 1, 26)
+            out = chr(65 + remainder) + out
+        return out
+
+    def cell(row: int, column: int) -> str:
+        return f"${col(column)}${row}"
+
+    def add_matrix(label: str, values: list[list[object]]) -> int:
+        width = max((len(row) for row in values), default=1)
+        rows.append([label, *[f"c{i+1}" for i in range(width)]])
+        first = len(rows) + 1
+        for index, values_row in enumerate(values, 1):
+            rows.append([index, *values_row])
+        return first
+
+    def add_vector(label: str, values: list[object]) -> int:
+        rows.append([label])
+        first = len(rows) + 1
+        for index, value in enumerate(values, 1):
+            rows.append([index, value])
+        return first
+
+    def constant_matrix(label: str, matrix: np.ndarray) -> int:
+        return add_matrix(label, [[float(value) for value in row] for row in matrix])
+
+    def matrix_product(label: str, left: int, right: int, size: int = 4) -> int:
+        values = []
+        for i in range(size):
+            out = []
+            for j in range(size):
+                terms = [f"{cell(left+i,2+k)}*{cell(right+k,2+j)}" for k in range(size)]
+                out.append("=" + "+".join(terms))
+            values.append(out)
+        return add_matrix(label, values)
+
+    roll, pitch, yaw = "$B$7", "$B$8", "$B$9"
+    cy, sy, cp, sp, cr, sr = (f"COS({yaw})", f"SIN({yaw})", f"COS({pitch})", f"SIN({pitch})",
+                               f"COS({roll})", f"SIN({roll})")
+    rotation = [
+        [f"={cy}*{cp}", f"={cy}*{sp}*{sr}-{sy}*{cr}", f"={cy}*{sp}*{cr}+{sy}*{sr}"],
+        [f"={sy}*{cp}", f"={sy}*{sp}*{sr}+{cy}*{cr}", f"={sy}*{sp}*{cr}-{cy}*{sr}"],
+        [f"=-{sp}", f"={cp}*{sr}", f"={cp}*{cr}"],
+    ]
+    target_rotation = add_matrix("R*", rotation)
+    target_center = add_vector("W* = p* − R* r_WE", [
+        "=$B$" + str(4+i) + "-(" + "+".join(
+            f"{cell(target_rotation+i,2+k)}*{cell(12+k,2)}" for k in range(3)
+        ) + ")" for i in range(3)
+    ])
+    state_row = 15
+
+    def forward_state(iteration: str) -> tuple[int, list[int]]:
+        q_refs = [cell(state_row, 2+i) for i in range(7)]
+        start = constant_matrix(f"T base — {iteration}", model.base)
+        prefix_rows: list[int] = []
+        for joint_index, (joint, q_ref) in enumerate(zip(model.rows, q_refs), 1):
+            prefix_rows.append(start)
+            angle = f"({q_ref}+({joint.theta_offset:.16g}))" if joint.kind != "prismatic" else f"({joint.theta_offset:.16g})"
+            distance = f"({joint.d:.16g}+({joint.q_sign:.16g})*{q_ref})" if joint.kind == "prismatic" else f"({joint.d:.16g})"
+            ct, st = f"COS({angle})", f"SIN({angle})"
+            ca, sa = f"COS({joint.alpha:.16g})", f"SIN({joint.alpha:.16g})"
+            transform = [
+                [f"={ct}", f"=-{st}*{ca}", f"={st}*{sa}", f"={joint.a:.16g}*{ct}"],
+                [f"={st}", f"={ct}*{ca}", f"=-{ct}*{sa}", f"={joint.a:.16g}*{st}"],
+                ["=0", f"={sa}", f"={ca}", f"={distance}"],
+                ["=0", "=0", "=0", "=1"],
+            ]
+            a_start = add_matrix(f"A{joint_index} DH1 — {iteration}", transform)
+            start = matrix_product(f"T0{joint_index} — {iteration}", start, a_start)
+        tool = constant_matrix(f"T herramienta — {iteration}", model.tool)
+        final = matrix_product(f"T efector — {iteration}", start, tool)
+        return final, prefix_rows
+
+    def center_calculation(prefix_rows: list[int], iteration: int) -> tuple[int, int]:
+        wrist_prefix = prefix_rows[-3:]
+        h = []
+        b = []
+        for i in range(3):
+            hrow = []
+            for j in range(3):
+                terms = [f"({1 if i == j else 0}-{cell(prefix+i,4)}*{cell(prefix+j,4)})"
+                         for prefix in wrist_prefix]
+                hrow.append("=" + "+".join(terms))
+            h.append(hrow)
+            contributions = []
+            for prefix in wrist_prefix:
+                dot = "+".join(f"{cell(prefix+k,4)}*{cell(prefix+k,5)}" for k in range(3))
+                contributions.append(f"({cell(prefix+i,5)}-{cell(prefix+i,4)}*({dot}))")
+            b.append("=" + "+".join(contributions))
+        h_start = add_matrix(f"H_W = Σ(I−zzᵀ) — iteración {iteration}", h)
+        b_start = add_vector(f"b_W — iteración {iteration}", b)
+        center = add_vector(f"W(q) — iteración {iteration}", [
+            f"=INDEX(MMULT(MINVERSE($B${h_start}:$D${h_start+2});$B${b_start}:$B${b_start+2});{i+1};1)"
+            for i in range(3)
+        ])
+        return center, h_start
+
+    for iteration in range(1, iterations+1):
+        rows += [[], [f"POSICIÓN DEL CENTRO — ITERACIÓN {iteration}"],
+                 ["q_k", *[f"={cell(state_row,2+i)}" for i in range(7)]]]
+        qrefs = [cell(state_row, 2+i) for i in range(7)]
+        final, prefix = forward_state(f"posición {iteration}")
+        center, _ = center_calculation(prefix, iteration)
+        error = add_vector(f"e_W = W*−W — iteración {iteration}", [
+            f"={cell(target_center+i,2)}-{cell(center+i,2)}" for i in range(3)
+        ])
+        jacobian = []
+        for component in range(3):
+            row = []
+            for joint_index in range(4):
+                pfx = prefix[joint_index]
+                ox, oy, oz = (cell(pfx+i,5) for i in range(3))
+                zx, zy, zz = (cell(pfx+i,4) for i in range(3))
+                cx, cy_, cz = (cell(center+i,2) for i in range(3))
+                row.append([f"={zy}*({cz}-{oz})-{zz}*({cy_}-{oy})",
+                            f"={zz}*({cx}-{ox})-{zx}*({cz}-{oz})",
+                            f"={zx}*({cy_}-{oy})-{zy}*({cx}-{ox})"][component])
+            jacobian.append(row)
+        jstart = add_matrix(f"J_W (3×4) — iteración {iteration}", jacobian)
+        gram = []
+        for i in range(4):
+            gram.append(["=(" + "+".join(f"{cell(jstart+k,2+i)}*{cell(jstart+k,2+j)}" for k in range(3))
+                         + ("+$B$10^2" if i == j else "") + ")" for j in range(4)])
+        gstart = add_matrix(f"J_WᵀJ_W+λ²I — iteración {iteration}", gram)
+        bvec = ["=" + "+".join(f"{cell(jstart+k,2+i)}*{cell(error+k,2)}" for k in range(3)) for i in range(4)]
+        bstart = add_vector(f"J_Wᵀe_W — iteración {iteration}", bvec)
+        delta = [f"=INDEX(MMULT(MINVERSE($B${gstart}:$E${gstart+3});$B${bstart}:$B${bstart+3});{i+1};1)" for i in range(4)]
+        delta_row = len(rows)+1
+        rows.append(["Δq brazo sin escala", *delta])
+        drefs = [cell(delta_row,2+i) for i in range(4)]
+        scale_row = add_vector(f"escala max_step — iteración {iteration}", [
+            f"=MIN(1;$B$11/MAX({';'.join('ABS('+ref+')' for ref in drefs)}))"
+        ])
+        scale_ref = cell(scale_row,2)
+        qnext = [f"={qrefs[i]}+{scale_ref}*{drefs[i]}" if i<4 else f"={qrefs[i]}" for i in range(7)]
+        next_row = len(rows)+1
+        rows.append(["q tras paso de posición", *qnext])
+        state_row = next_row
+
+    # Con q1…q4 ya actualizados, el segundo bloque corrige solo q5…q7.
+    for iteration in range(1, iterations+1):
+        rows += [[], [f"ORIENTACIÓN DE MUÑECA — ITERACIÓN {iteration}"],
+                 ["q_k", *[f"={cell(state_row,2+i)}" for i in range(7)]]]
+        qrefs = [cell(state_row, 2+i) for i in range(7)]
+        final, prefix = forward_state(f"orientación {iteration}")
+        qmat = []
+        for i in range(3):
+            qmat.append(["=" + "+".join(f"{cell(target_rotation+i,2+k)}*{cell(final+j,4+k)}" for k in range(3))
+                         for j in range(3)])
+        qstart = add_matrix(f"Q=R*Rᵀ — iteración {iteration}", qmat)
+        trace = "+".join(cell(qstart+i,2+i) for i in range(3))
+        theta = add_vector(f"θ orientación — iteración {iteration}", [f"=ACOS(MAX(-1;MIN(1;({trace}-1)/2)))"])
+        factor = add_vector(f"factor Log — iteración {iteration}", [
+            f"=IF(ABS({cell(theta,2)})<1E-7;0.5;{cell(theta,2)}/(2*SIN({cell(theta,2)})))"
+        ])
+        fref = cell(factor,2)
+        pairs = [(2,3),(3,1),(1,2)]
+        error = add_vector(f"e_R=Log(R*Rᵀ) — iteración {iteration}", [
+            f"={fref}*({cell(qstart+b-1,2+a-1)}-{cell(qstart+a-1,2+b-1)})" for a,b in pairs
+        ])
+        jstart = add_matrix(f"Jω de muñeca (3×3) — iteración {iteration}", [
+            [f"={cell(prefix[-3+j],4+i)}" for j in range(3)] for i in range(3)
+        ])
+        gram = []
+        for i in range(3):
+            gram.append(["=(" + "+".join(f"{cell(jstart+k,2+i)}*{cell(jstart+k,2+j)}" for k in range(3))
+                         + ("+$B$10^2" if i==j else "") + ")" for j in range(3)])
+        gstart = add_matrix(f"JωᵀJω+λ²I — iteración {iteration}", gram)
+        bvec = ["=" + "+".join(f"{cell(jstart+k,2+i)}*{cell(error+k,2)}" for k in range(3)) for i in range(3)]
+        bstart = add_vector(f"Jωᵀe_R — iteración {iteration}", bvec)
+        delta = [f"=INDEX(MMULT(MINVERSE($B${gstart}:$D${gstart+2});$B${bstart}:$B${bstart+2});{i+1};1)" for i in range(3)]
+        delta_row = len(rows)+1
+        rows.append(["Δq muñeca sin escala", *["=0"]*4, *delta])
+        drefs = [cell(delta_row,6+i) for i in range(3)]
+        scale_row = add_vector(f"escala max_step — iteración {iteration}", [
+            f"=MIN(1;$B$11/MAX({';'.join('ABS('+ref+')' for ref in drefs)}))"
+        ])
+        scale_ref = cell(scale_row,2)
+        qnext = [f"={qrefs[i]}" if i<4 else f"={qrefs[i]}+{scale_ref}*{drefs[i-4]}" for i in range(7)]
+        next_row = len(rows)+1
+        rows.append(["q tras paso de orientación", *qnext])
+        state_row = next_row
+
+    final, _ = forward_state("verificación final")
+    qfinal = add_matrix("Q final = R*Rᵀ", [[
+        "=" + "+".join(f"{cell(target_rotation+i,2+k)}*{cell(final+j,4+k)}" for k in range(3))
+        for j in range(3)] for i in range(3)])
+    qtrace = "+".join(cell(qfinal+i,2+i) for i in range(3))
+    rows += [[], ["VERIFICACIÓN DE POSE FINAL"],
+             ["Error posición final (m)",
+              f"=SQRT(($B$4-{cell(final,5)})^2+($B$5-{cell(final+1,5)})^2+($B$6-{cell(final+2,5)})^2)"],
+             ["Error orientación final (rad)", f"=ACOS(MAX(-1;MIN(1;({qtrace}-1)/2)))"],
+             ["Alcance", "La hoja muestra diez actualizaciones DLS para posicionar el centro y diez para orientar la muñeca. Editar las seis componentes objetivo recalcula toda la secuencia."],
+             ["Limitaciones", "Se usa intersección de mínimos cuadrados por la falta de concurrencia exacta de 0.175 mm del modelo local. La hoja limita max_step, pero omite límites articulares y búsqueda lineal; el nodo ROS 2 sí los comprueba."],
+             ["Pseudoinversa de la intersección", "H_W=Σ(I−zzᵀ), b_W=Σ(I−zzᵀ)o y W=H_W⁻¹b_W. Esta minimización encuentra el punto más cercano común a las tres rectas de eje."],
+             ["Orientación", "e_R=Log(R*R_actualᵀ); Jω contiene los ejes de las tres juntas de muñeca expresados en la base. Se corrige la orientación tras terminar las actualizaciones del centro."],
+    ]
+    save("mci-gen3-desacoplado-iterativo.csv", rows)
+
+
 if __name__ == "__main__":
     scara_geometric()
     ur5e_analytic()
@@ -571,3 +803,4 @@ if __name__ == "__main__":
         for method, config_name in configs.items():
             iterative_calculator(robot, method, config_name)
     gen3_decoupling_trace()
+    gen3_decoupling_calculator()
