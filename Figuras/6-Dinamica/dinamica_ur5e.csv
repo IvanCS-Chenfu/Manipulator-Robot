@@ -1,0 +1,98 @@
+﻿Modelo dinámico — ur5e;Valor
+Edita q, dq, ddq o gravedad y ejecuta calcular_dinamica.py
+Gravedad g_x [m/s²];0.0
+Gravedad g_y [m/s²];0.0
+Gravedad g_z [m/s²];-9.81
+q1 shoulder_pan_joint [rad];0.25
+dq1 [rad/s];0.15
+ddq1 [rad/s²];-0.25
+q2 shoulder_lift_joint [rad];-1.15
+dq2 [rad/s];-0.1
+ddq2 [rad/s²];0.18
+q3 elbow_joint [rad];1
+dq3 [rad/s];0.12
+ddq3 [rad/s²];-0.12
+q4 wrist_1_joint [rad];-0.45
+dq4 [rad/s];-0.08
+ddq4 [rad/s²];0.1
+q5 wrist_2_joint [rad];0.85
+dq5 [rad/s];0.06
+ddq5 [rad/s²];-0.06
+q6 wrist_3_joint [rad];-0.2
+dq6 [rad/s];-0.04
+ddq6 [rad/s²];0.04
+
+"Matriz de masa M(q) — Euler–Lagrange (kg·m²; prismática según coordenada)";—
+M[1,1];2.04143463466
+M[1,2];-0.394721822858
+M[1,3];-0.0104603342501
+M[1,4];0.0193474231959
+M[1,5];-0.043045938052
+M[1,6];0.000151092579865
+M[2,1];-0.394721822858
+M[2,2];3.45292075997
+M[2,3];1.26533293533
+M[2,4];0.0504828477942
+M[2,5];-0.0021364114348
+M[2,6];0.000235721085959
+M[3,1];-0.0104603342501
+M[3,2];1.26533293533
+M[3,3];0.850791868182
+M[3,4];0.074762770357
+M[3,5];-0.0122731699487
+M[3,6];0.000235721085959
+M[4,1];0.0193474231959
+M[4,2];0.0504828477942
+M[4,3];0.074762770357
+M[4,4];0.0233194397725
+M[4,5];-0.00448867005837
+M[4,6];0.000235721085959
+M[5,1];-0.043045938052
+M[5,2];-0.0021364114348
+M[5,3];-0.0122731699487
+M[5,4];-0.00448867005837
+M[5,5];0.00724182937573
+M[5,6];8.67887392043e-07
+M[6,1];0.000151092579865
+M[6,2];0.000235721085959
+M[6,3];0.000235721085959
+M[6,4];0.000235721085959
+M[6,5];8.67887392043e-07
+M[6,6];0.00035756
+
+c(q,dq) [N·m];—
+c(q,dq)[1];-0.0388573263824
+c(q,dq)[2];-0.0274247596407
+c(q,dq)[3];0.00552475059686
+c(q,dq)[4];0.00264753454905
+c(q,dq)[5];2.43499798328e-05
+c(q,dq)[6];4.16040521498e-06
+
+g(q) [N·m];—
+g(q)[1];0
+g(q)[2];-37.0455609536
+g(q)[3];-20.0317291871
+g(q)[4];-1.49528603912
+g(q)[5];0.252761446955
+g(q)[6];-8.11315858246e-17
+
+tau Euler–Lagrange [N·m];—
+tau Euler–Lagrange[1];-0.614487130746
+tau Euler–Lagrange[2];-36.4994335746
+tau Euler–Lagrange[3];-19.8897023527
+tau Euler–Lagrange[4];-1.49474928719
+tau Euler–Lagrange[5];0.26375216573
+tau Euler–Lagrange[6];1.83529607585e-05
+
+tau Newton–Euler / RNEA [N·m];—
+tau Newton–Euler / RNEA[1];-0.614487130748
+tau Newton–Euler / RNEA[2];-36.4994335746
+tau Newton–Euler / RNEA[3];-19.8897023527
+tau Newton–Euler / RNEA[4];-1.49474928719
+tau Newton–Euler / RNEA[5];0.26375216573
+tau Newton–Euler / RNEA[6];1.83529607835e-05
+
+Comparación;Valor
+max_abs(tau_EL - tau_NE);1.74982250911e-12
+simetría max_abs(M-Mᵀ);1.11022302463e-16
+menor autovalor de M;0.000353887977743

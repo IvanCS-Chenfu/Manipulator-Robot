@@ -1,0 +1,50 @@
+﻿Modelo dinámico — scara_rrp;Valor
+Edita q, dq, ddq o gravedad y ejecuta calcular_dinamica.py
+Gravedad g_x [m/s²];0.0
+Gravedad g_y [m/s²];0.0
+Gravedad g_z [m/s²];-9.81
+q1 joint1 [rad];0.35
+dq1 [rad/s];0.25
+ddq1 [rad/s²];-0.4
+q2 joint2 [rad];-0.65
+dq2 [rad/s];-0.18
+ddq2 [rad/s²];0.3
+q3 joint3 [m];0.12
+dq3 [m/s];0.035
+ddq3 [m/s²];-0.05
+
+"Matriz de masa M(q) — Euler–Lagrange (kg·m²; prismática según coordenada)";—
+M[1,1];0.682738797451
+M[1,2];0.238340160225
+M[1,3];0
+M[2,1];0.238340160225
+M[2,2];0.116529388
+M[2,3];0
+M[3,1];0
+M[3,2];0
+M[3,3];0.5552
+
+c(q,dq) [N];—
+c(q,dq)[1];-0.00533382249107
+c(q,dq)[2];-0.00578756780697
+c(q,dq)[3];0
+
+g(q) [N];—
+g(q)[1];0
+g(q)[2];0
+g(q)[3];-5.446512
+
+tau Euler–Lagrange [N];—
+tau Euler–Lagrange[1];-0.206927293404
+tau Euler–Lagrange[2];-0.0661648154972
+tau Euler–Lagrange[3];-5.474272
+
+tau Newton–Euler / RNEA [N];—
+tau Newton–Euler / RNEA[1];-0.206927293403
+tau Newton–Euler / RNEA[2];-0.0661648154969
+tau Newton–Euler / RNEA[3];-5.474272
+
+Comparación;Valor
+max_abs(tau_EL - tau_NE);3.89799303946e-13
+simetría max_abs(M-Mᵀ);0
+menor autovalor de M;0.0295607137666
