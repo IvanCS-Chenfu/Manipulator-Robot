@@ -1,0 +1,13 @@
+robot: ur5e
+simulation_gravity: [0.0, 0.0, 0.0]  # escena estática: la pose final no deriva por gravedad
+method: pinv
+target_pose: [0.7545353003, 0.3728383955, 0.1567653842, 1.5130399270, -0.2170275531, 2.7563742859]
+seed: {shoulder_pan_joint: 0.0, shoulder_lift_joint: 0.0, elbow_joint: 0.0, wrist_1_joint: 0.0, wrist_2_joint: 0.0, wrist_3_joint: 0.0}
+position_tolerance: 0.0001
+orientation_tolerance: 0.001
+max_iterations: 250
+damping: 0.05
+orientation_scale: 0.25
+max_step: 0.25
+joint_state_topic: /joint_states
+base_pose: [0.45, 0.0, 0.76, 0.0, 0.0, 3.14159265359]

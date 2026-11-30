@@ -1,0 +1,18 @@
+# Ejecuta exactamente un caso: selecciona el robot, el solver y una pose objetivo.
+robot: scara_rrp  # scara_rrp, ur5e, kinova_gen3
+simulation_gravity: [0.0, 0.0, 0.0]  # escena estática: la pose final no deriva por gravedad
+method: pinv
+target_pose: [0.46053049700144255, 0.0, -0.10, 0.0, 0.0, -0.4]  # x,y,z (m), roll,pitch,yaw (rad), marco base_link
+seed: {joint1: 0.0, joint2: 0.0, joint3: 0.0}
+link_1: 0.25
+link_2: 0.25
+z_at_zero: 0.0
+yaw_offset: 0.0
+position_tolerance: 0.0001
+orientation_tolerance: 0.001
+max_iterations: 250
+damping: 0.05
+orientation_scale: 0.25
+max_step: 0.25
+joint_state_topic: /joint_states
+base_pose: [0.45, 0.0, 0.76, 0.0, 0.0, 3.14159265359]

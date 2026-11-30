@@ -1,0 +1,27 @@
+﻿Calculadora MCI — Kinova Gen3 — centro de muñeca para desacoplo
+Edita la pose objetivo: las fórmulas calculan Rz(yaw)Ry(pitch)Rx(roll) y restan R por el offset herramienta-centro.
+Entrada;Valor
+x (m);0.588792
+y (m);0.117596
+z (m);0.759367
+roll (rad);-0.430356
+pitch (rad);0.786087
+yaw (rad);-0.018145
+
+Orientación objetivo R = Rz(yaw) Ry(pitch) Rx(roll)
+Fila;R1;R2;R3
+1;=COS($B$9)*COS($B$8);=COS($B$9)*SIN($B$8)*SIN($B$7)-SIN($B$9)*COS($B$7);=COS($B$9)*SIN($B$8)*COS($B$7)+SIN($B$9)*SIN($B$7)
+2;=SIN($B$9)*COS($B$8);=SIN($B$9)*SIN($B$8)*SIN($B$7)+COS($B$9)*COS($B$7);=SIN($B$9)*SIN($B$8)*COS($B$7)-COS($B$9)*SIN($B$7)
+3;=-SIN($B$8);=COS($B$8)*SIN($B$7);=COS($B$8)*COS($B$7)
+
+Centro de muñeca W* = p* - R* r_tool->W
+Componente;Valor (m)
+Offset herramienta-centro en marco herramienta X;3.48157178e-05
+Offset herramienta-centro en marco herramienta Y;-0.000171751328
+Offset herramienta-centro en marco herramienta Z;0.167455
+W*x (m);=B4-(B13*B19+C13*B20+D13*B21)
+W*y (m);=B5-(B14*B19+C14*B20+D14*B21)
+W*z (m);=B6-(B15*B19+C15*B20+D15*B21)
+
+Alcance;"Este CSV calcula el subproblema geométrico de posición del desacoplo. El paquete continúa iterativamente la búsqueda de la postura de brazo y luego resuelve la muñeca; la candidata se valida con la FK DH1 completa."
+Tolerancia de concurrencia usada;"0.0002 m; la cadena local tiene aproximadamente 0.000175 m de falta de concurrencia."

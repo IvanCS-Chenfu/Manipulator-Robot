@@ -1,0 +1,23 @@
+﻿Calculadora MCI — SCARA RRP — geométrico
+"Edita x, y, z, roll, pitch, yaw; las dos ramas de codo se recalculan con el MCI geométrico."
+Entrada;Valor
+x (m);0.46053049700144255
+y (m);0.0
+z (m);-0.10
+roll (rad);0.0
+pitch (rad);0.0
+yaw (rad);-0.4
+l1 (m);0.250
+l2 (m);0.250
+z0 (m);0.0
+offset yaw (rad);0.0
+
+Matriz geométrica inversa — dominio de posición
+c2;=((B4^2+B5^2-B10^2-B11^2)/(2*B10*B11))
+Prueba de alcance XY;"=IF(ABS(B16)<=1;""alcanzable"";""fuera del alcance"")"
+
+Rama;q1 (rad);q2 (rad);s3 (m);error posición (m);error orientación (rad);Pose completa
+q2 positivo;"=ATAN2(B4;B5)-ATAN2(B10+B11*COS(C19);B11*SIN(C19))";"=ACOS(MAX(-1;MIN(1;$B$16)))";=$B$12-$B$6;=SQRT((B4-(B10*COS(B19)+B11*COS(B19+C19)))^2+(B5-(B10*SIN(B19)+B11*SIN(B19+C19)))^2+(B6-($B$12-D19))^2);"=ACOS(MAX(-1;MIN(1;(COS(B19+C19+$B$13)*(COS($B$9)*COS($B$8)+SIN($B$9)*SIN($B$8)*SIN($B$7)+COS($B$9)*COS($B$7))+SIN(B19+C19+$B$13)*(SIN($B$9)*COS($B$8)-COS($B$9)*SIN($B$8)*SIN($B$7)+SIN($B$9)*COS($B$7))+COS($B$8)*COS($B$7)-1)/2)))";"=IF(OR(ABS($B$16)>1;E19>0.0001;F19>0.001);""no válida"";""válida"")"
+q2 negativo;"=ATAN2(B4;B5)-ATAN2(B10+B11*COS(C20);B11*SIN(C20))";"=-ACOS(MAX(-1;MIN(1;$B$16)))";=$B$12-$B$6;=SQRT((B4-(B10*COS(B20)+B11*COS(B20+C20)))^2+(B5-(B10*SIN(B20)+B11*SIN(B20+C20)))^2+(B6-($B$12-D20))^2);"=ACOS(MAX(-1;MIN(1;(COS(B20+C20+$B$13)*(COS($B$9)*COS($B$8)+SIN($B$9)*SIN($B$8)*SIN($B$7)+COS($B$9)*COS($B$7))+SIN(B20+C20+$B$13)*(SIN($B$9)*COS($B$8)-COS($B$9)*SIN($B$8)*SIN($B$7)+SIN($B$9)*COS($B$7))+COS($B$8)*COS($B$7)-1)/2)))";"=IF(OR(ABS($B$16)>1;E20>0.0001;F20>0.001);""no válida"";""válida"")"
+
+La orientación del SCARA exige roll=pitch=0 y yaw=q1+q2+offset. El ángulo de error usa el ángulo geodésico de la matriz de rotación.

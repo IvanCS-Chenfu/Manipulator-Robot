@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<robot name="scara_rrp" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find simulacion)/urdf/robots/scara_rrp.urdf"/>
+  <xacro:include filename="$(find simulacion)/urdf/tools/end_effectors.xacro"/>
+  <xacro:arg name="end_effector" default="pusher"/>
+  <xacro:arg name="camera_enabled" default="false"/>
+  <xacro:arg name="camera_parent_link" default="tool_slider"/>
+  <xacro:arg name="camera_xyz" default="0 0 0"/>
+  <xacro:arg name="camera_rpy" default="0 0 0"/>
+  <xacro:arg name="stereo_baseline_m" default="0"/>
+  <xacro:arg name="camera_width" default="640"/><xacro:arg name="camera_height" default="480"/><xacro:arg name="camera_rate" default="30"/><xacro:arg name="camera_horizontal_fov" default="1.047"/>
+  <xacro:arg name="rgbd_width" default="640"/><xacro:arg name="rgbd_height" default="480"/><xacro:arg name="rgbd_rate" default="30"/><xacro:arg name="rgbd_horizontal_fov" default="1.047"/>
+  <xacro:property name="selected_end_effector" value="$(arg end_effector)"/>
+  <xacro:property name="selected_camera_enabled" value="${'$(arg camera_enabled)' == 'true' or '$(arg camera_enabled)' == 'True'}"/>
+  <xacro:if value="${selected_end_effector == 'robotiq_2f_85'}"><xacro:robotiq_gripper name="scara_robotiq" prefix="tool_" parent="tool_slider"><origin xyz="0 0 -0.205" rpy="3.14159265359 0 0"/></xacro:robotiq_gripper></xacro:if>
+  <xacro:if value="${selected_end_effector == 'pusher'}"><xacro:tfm_pusher parent="tool_slider" prefix="tool_" xyz="0 0 -0.205" rpy="3.14159265359 0 0"/></xacro:if>
+  <xacro:if value="${selected_end_effector == 'rgbd_camera'}"><xacro:tfm_rgbd_tool parent="tool_slider" prefix="tool_" xyz="0 0 -0.205" rpy="0 1.57079632679 0" width="$(arg rgbd_width)" height="$(arg rgbd_height)" rate="$(arg rgbd_rate)" horizontal_fov="$(arg rgbd_horizontal_fov)"/></xacro:if>
+  <xacro:if value="${selected_camera_enabled}"><xacro:tfm_mount_camera parent="$(arg camera_parent_link)" prefix="wrist_" xyz="$(arg camera_xyz)" rpy="$(arg camera_rpy)" baseline="$(arg stereo_baseline_m)" width="$(arg camera_width)" height="$(arg camera_height)" rate="$(arg camera_rate)" horizontal_fov="$(arg camera_horizontal_fov)"/></xacro:if>
+</robot>
