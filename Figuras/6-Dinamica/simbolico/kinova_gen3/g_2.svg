@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500px" height="6465px" viewBox="0 0 1500 6465">
+<rect width="100%" height="100%" fill="white"/>
+<text x="8" y="19" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e4 = sin(q2) · cos(q1)</text>
+<text x="8" y="38" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e5 = cos(q1) · cos(q2)</text>
+<text x="8" y="57" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e6 = sin(q1) · sin(q2)</text>
+<text x="8" y="76" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e7 = sin(q1) · cos(q2)</text>
+<text x="8" y="95" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e8 = -4979 · e4/50000 + 11 · e5/250000 + 1177 · e6/7282468375000 + 40981 · e7/112037975000</text>
+<text x="8" y="114" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e13 = 214 · cos(q1)/58259747</text>
+<text x="8" y="133" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e14 = e13 + 5230/711912329</text>
+<text x="8" y="152" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e15 = e14 · sin(q2)</text>
+<text x="8" y="171" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e16 = e14 · cos(q2)</text>
+<text x="8" y="190" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e17 = 1119220 · cos(q1)/41475832173720763</text>
+<text x="8" y="209" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e18 = e17 - 1</text>
+<text x="8" y="228" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e19 = e18 · sin(q2)</text>
+<text x="8" y="247" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e20 = e18 · cos(q2)</text>
+<text x="8" y="266" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e22 = 11 · e15/250000 + 4979 · e16/50000</text>
+<text x="8" y="285" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e24 = 214 · sin(q1)/58259747</text>
+<text x="8" y="304" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e25 = e24 · sin(q2)</text>
+<text x="8" y="323" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e26 = e25 + e5</text>
+<text x="8" y="342" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e27 = e26 · sin(q3)</text>
+<text x="8" y="361" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e28 = e26 · cos(q3)</text>
+<text x="8" y="380" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e29 = e13 · sin(q2)</text>
+<text x="8" y="399" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e30 = 45796 · sin(q1)/3394198120504009</text>
+<text x="8" y="418" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e31 = e30 · cos(q2)</text>
+<text x="8" y="437" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e32 = e29 - e31 - sin(q1)</text>
+<text x="8" y="456" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e33 = e32 · sin(q3)</text>
+<text x="8" y="475" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e34 = e32 · cos(q3)</text>
+<text x="8" y="494" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e35 = -6641 · e27/1000000 + 11 · e28/250000 + 11 · e33/250000 + 6641 · e34/1000000</text>
+<text x="8" y="513" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e36 = e35 - 20517 · e4/62500 + 313617 · e7/260088156250</text>
+<text x="8" y="532" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e41 = e28 + e33</text>
+<text x="8" y="551" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e42 = e41 · sin(q4)</text>
+<text x="8" y="570" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e43 = e41 · cos(q4)</text>
+<text x="8" y="589" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e44 = 214 · e27/58259747</text>
+<text x="8" y="608" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e45 = 214 · e34/58259747</text>
+<text x="8" y="627" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e46 = e4 - 214 · sin(q1) · cos(q2)/58259747</text>
+<text x="8" y="646" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e47 = e24 + e46</text>
+<text x="8" y="665" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e48 = e44 - e45 - e47</text>
+<text x="8" y="684" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e49 = e48 · sin(q4)</text>
+<text x="8" y="703" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e50 = e48 · cos(q4)</text>
+<text x="8" y="722" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e51 = -37739 · e42/500000 + 9 · e43/500000 + 9 · e49/500000 + 37739 · e50/500000</text>
+<text x="8" y="741" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e52 = 21381 · e27/1000000 - 21381 · e34/1000000 + e51</text>
+<text x="8" y="760" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e53 = -6128341984109 · e4/14564936750000 + e52 + 655732592299663 · e7/424274765063001125000</text>
+<text x="8" y="779" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e58 = 214 · e42/58259747</text>
+<text x="8" y="798" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e59 = 214 · e50/58259747</text>
+<text x="8" y="817" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e60 = e27 + e29 + e30 - e31 - e34</text>
+<text x="8" y="836" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e61 = e58 - e59 - e60</text>
+<text x="8" y="855" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e62 = e61 · cos(q5)</text>
+<text x="8" y="874" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e63 = e43 + e49</text>
+<text x="8" y="893" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e64 = e63 · cos(q5)</text>
+<text x="8" y="912" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e65 = e61 · sin(q5)</text>
+<text x="8" y="931" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e66 = e63 · sin(q5)</text>
+<text x="8" y="950" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e67 = -1179 · e62/125000 + e64/1000000 + e65/1000000 + 1179 · e66/125000</text>
+<text x="8" y="969" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e68 = 272313 · e42/1000000 - 272313 · e50/1000000 + e67</text>
+<text x="8" y="988" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e69 = -92849762911 · e27/7282468375000 + 92849762911 · e34/7282468375000 + e68</text>
+<text x="8" y="1007" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e70 = 714071360852666283979 · e4/1697099060252004500000 + e69 - 76405635611235292385753 · e7/49436280942109769206430750000</text>
+<text x="8" y="1026" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e75 = 12605866924514932566240266253 · e34/988725618842195384128615000000</text>
+<text x="8" y="1045" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e76 = 12605866924514932566240266253 · e27/988725618842195384128615000000</text>
+<text x="8" y="1064" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e77 = 10670001189842967636971 · e42/33941981205040090000000</text>
+<text x="8" y="1083" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e78 = 203728710747 · e62/582597470000000</text>
+<text x="8" y="1102" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e79 = 203728710747 · e66/582597470000000</text>
+<text x="8" y="1121" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e80 = 10670001189842967636971 · e50/33941981205040090000000</text>
+<text x="8" y="1140" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e81 = e64 + e65</text>
+<text x="8" y="1159" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e82 = e81 · sin(q6)</text>
+<text x="8" y="1178" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e83 = 43491 · e82/200000</text>
+<text x="8" y="1197" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e84 = 214 · e66/58259747</text>
+<text x="8" y="1216" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e85 = 214 · e62/58259747</text>
+<text x="8" y="1235" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e86 = 9800344 · sin(q1)/197745123768439076825723</text>
+<text x="8" y="1254" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e87 = 45796 · e4/3394198120504009 + e42 + e44 - e45 - e48 · cos(q4) + e86 - 9800344 · sin(q1) · cos(q2)/197745123768439076825723</text>
+<text x="8" y="1273" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e88 = e84 - e85 - e87</text>
+<text x="8" y="1292" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e89 = e88 · cos(q6)</text>
+<text x="8" y="1311" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e90 = 43491 · e89/200000</text>
+<text x="8" y="1330" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e91 = -e83 + e90</text>
+<text x="8" y="1349" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e92 = -e77 - e78 + e79 + e80 + e91</text>
+<text x="8" y="1368" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e93 = -1514812294321954873766927311043127713 · e4/3600181525385296000243807835025312500 + 162084915492449171493061222281614665291 ·</text>
+<text x="8" y="1387" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e7/104872832411510711247158091392596222422968750 - e75 + e76 + e92</text>
+<text x="8" y="1406" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e98 = e18 · sin(q2) - 5230 · e7/711912329</text>
+<text x="8" y="1425" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e99 = e14 · sin(q2) - e7</text>
+<text x="8" y="1444" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e100 = e99 · cos(q3)</text>
+<text x="8" y="1463" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e101 = cos(q1) - 1119220/41475832173720763</text>
+<text x="8" y="1482" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e102 = 214 · e16/58259747 + e25</text>
+<text x="8" y="1501" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e103 = -e101 - e102</text>
+<text x="8" y="1520" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e104 = e103 · sin(q3)</text>
+<text x="8" y="1539" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e105 = e98 · cos(q3)</text>
+<text x="8" y="1558" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e106 = 214 · e20/58259747</text>
+<text x="8" y="1577" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e107 = 1119220 · e6/41475832173720763</text>
+<text x="8" y="1596" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e108 = 5230 · cos(q1)/711912329 + 214/58259747</text>
+<text x="8" y="1615" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e109 = -e106 - e107 - e108</text>
+<text x="8" y="1634" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e110 = e109 · sin(q3)</text>
+<text x="8" y="1653" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e111 = e103 · cos(q3)</text>
+<text x="8" y="1672" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e112 = e109 · cos(q3)</text>
+<text x="8" y="1691" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e114 = 11 · e100/250000 + 11 · e104/250000 + 6641 · e111/1000000 - 6641 · e99 · sin(q3)/1000000</text>
+<text x="8" y="1710" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e115 = e114 + 20517 · e16/62500</text>
+<text x="8" y="1729" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e117 = e81 · cos(q6)</text>
+<text x="8" y="1748" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e118 = e88 · sin(q6)</text>
+<text x="8" y="1767" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e119 = e117/1000000 + e118/1000000 + 45483 · e82/1000000 - 45483 · e89/1000000</text>
+<text x="8" y="1786" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e120 = e119 + 196501 · e62/20000000 - 196501 · e66/20000000</text>
+<text x="8" y="1805" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e121 = e120 + 915726600091 · e42/2912987350000 - 915726600091 · e50/2912987350000</text>
+<text x="8" y="1824" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e122 = e121 - 4327470534549810821 · e27/339419812050400900000 + 4327470534549810821 · e34/339419812050400900000</text>
+<text x="8" y="1843" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e123 = e122 + 8320323364655626792619033079 · e4/19774512376843907682572300000 - 890274600018152066810236539453 ·</text>
+<text x="8" y="1862" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e7/576029044061647360039009253604050000</text>
+<text x="8" y="1881" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e128 = 2097273616 · sin(q1)/11520580881232947200780185072081</text>
+<text x="8" y="1900" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e129 = e128 + 45796 · e27/3394198120504009 - 45796 · e34/3394198120504009 + 9800344 · e4/197745123768439076825723 + e58 - e59 - e62 + e66 -</text>
+<text x="8" y="1919" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">2097273616 · e7/11520580881232947200780185072081</text>
+<text x="8" y="1938" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e130 = -e129 + 214 · e81 · sin(q6)/58259747 - 214 · e89/58259747</text>
+<text x="8" y="1957" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e131 = e130 · cos(q7)</text>
+<text x="8" y="1976" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e132 = e117 + e118</text>
+<text x="8" y="1995" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e133 = e132 · sin(q7)</text>
+<text x="8" y="2014" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e134 = e132 · cos(q7)</text>
+<text x="8" y="2033" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e135 = e130 · sin(q7)</text>
+<text x="8" y="2052" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e136 = -33 · e131/250000 + 33 · e133/250000 + 93 · e134/1000000 + 93 · e135/1000000</text>
+<text x="8" y="2071" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e137 = e136 - 25767 · e82/200000 + 25767 · e89/200000</text>
+<text x="8" y="2090" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e138 = e137 - 203918357547 · e62/582597470000000 + 203918357547 · e66/582597470000000</text>
+<text x="8" y="2109" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e139 = e138 - 10670001189802383221771 · e42/33941981205040090000000 + 10670001189802383221771 · e50/33941981205040090000000</text>
+<text x="8" y="2128" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e140 = e139 + 12605866924514936908772692653 · e27/988725618842195384128615000000 - 12605866924514936908772692653 ·</text>
+<text x="8" y="2147" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e34/988725618842195384128615000000</text>
+<text x="8" y="2166" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e141 = e140 - 1514812294321954873766869229671924613 · e4/3600181525385296000243807835025312500 + 162084915492449171493055007574895933591 ·</text>
+<text x="8" y="2185" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e7/104872832411510711247158091392596222422968750</text>
+<text x="8" y="2204" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e146 = e105 + e110</text>
+<text x="8" y="2223" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e147 = e100 + e104</text>
+<text x="8" y="2242" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e148 = e147 · cos(q4)</text>
+<text x="8" y="2261" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e149 = 214 · e111/58259747</text>
+<text x="8" y="2280" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e150 = e99 · sin(q3)</text>
+<text x="8" y="2299" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e151 = 214 · e150/58259747</text>
+<text x="8" y="2318" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e152 = e16 + e6</text>
+<text x="8" y="2337" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e153 = -e13 + e152 + 239513080/2416371489055431701026961</text>
+<text x="8" y="2356" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e154 = -e149 + e151 + e153</text>
+<text x="8" y="2375" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e155 = e154 · sin(q4)</text>
+<text x="8" y="2394" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e156 = e146 · cos(q4)</text>
+<text x="8" y="2413" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e157 = e98 · sin(q3)</text>
+<text x="8" y="2432" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e158 = 214 · e157/58259747</text>
+<text x="8" y="2451" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e159 = 214 · e112/58259747</text>
+<text x="8" y="2470" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e160 = e17 - e18 · cos(q2) - 5230 · sin(q1) · sin(q2)/711912329 + 45796/3394198120504009</text>
+<text x="8" y="2489" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e161 = e158 - e159 - e160</text>
+<text x="8" y="2508" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e162 = e161 · sin(q4)</text>
+<text x="8" y="2527" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e163 = e154 · cos(q4)</text>
+<text x="8" y="2546" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e164 = e161 · cos(q4)</text>
+<text x="8" y="2565" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e166 = -37739 · e147 · sin(q4)/500000 + 9 · e148/500000 + 9 · e155/500000 + 37739 · e163/500000</text>
+<text x="8" y="2584" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e167 = -21381 · e103 · cos(q3)/1000000 + 21381 · e150/1000000 + e166</text>
+<text x="8" y="2603" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e168 = 6128341984109 · e16/14564936750000 + e167</text>
+<text x="8" y="2622" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e170 = e146 · sin(q4)</text>
+<text x="8" y="2641" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e171 = 214 · e170/58259747</text>
+<text x="8" y="2660" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e172 = 214 · e164/58259747</text>
+<text x="8" y="2679" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e173 = -e106 - e107 - e112 + e157 + 239513080 · cos(q1)/2416371489055431701026961 + 9800344/197745123768439076825723</text>
+<text x="8" y="2698" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e174 = e171 - e172 - e173</text>
+<text x="8" y="2717" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e175 = e156 + e162</text>
+<text x="8" y="2736" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e176 = e175 · cos(q5)</text>
+<text x="8" y="2755" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e177 = e174 · sin(q5)</text>
+<text x="8" y="2774" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e178 = e176 + e177</text>
+<text x="8" y="2793" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e179 = e175 · sin(q5)</text>
+<text x="8" y="2812" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e180 = 214 · e179/58259747</text>
+<text x="8" y="2831" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e181 = e174 · cos(q5)</text>
+<text x="8" y="2850" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e182 = 214 · e181/58259747</text>
+<text x="8" y="2869" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e183 = e158 - e159 - e161 · cos(q4) + e170 - 45796 · e18 · cos(q2)/3394198120504009 - 239513080 · sin(q1) · sin(q2)/2416371489055431701026961 +</text>
+<text x="8" y="2888" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">51255799120 · cos(q1)/140777191610382719877610388038867 + 2097273616/11520580881232947200780185072081</text>
+<text x="8" y="2907" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e184 = e180 - e182 - e183</text>
+<text x="8" y="2926" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e185 = e184 · cos(q6)</text>
+<text x="8" y="2945" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e186 = 10670001189842967636971 · e163/33941981205040090000000</text>
+<text x="8" y="2964" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e187 = 214 · e163/58259747</text>
+<text x="8" y="2983" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e188 = e147 · sin(q4)</text>
+<text x="8" y="3002" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e189 = 214 · e188/58259747</text>
+<text x="8" y="3021" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e190 = e111 - e150</text>
+<text x="8" y="3040" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e191 = e102 + e190 - 45796 · cos(q1)/3394198120504009 + 51255799120/140777191610382719877610388038867</text>
+<text x="8" y="3059" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e192 = -e187 + e189 + e191</text>
+<text x="8" y="3078" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e193 = e148 + e155</text>
+<text x="8" y="3097" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e194 = e193 · cos(q5)</text>
+<text x="8" y="3116" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e195 = e192 · sin(q5)</text>
+<text x="8" y="3135" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e196 = e194 + e195</text>
+<text x="8" y="3154" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e197 = e192 · cos(q5)</text>
+<text x="8" y="3173" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e198 = 214 · e197/58259747</text>
+<text x="8" y="3192" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e199 = e193 · sin(q5)</text>
+<text x="8" y="3211" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e200 = e163 - e188</text>
+<text x="8" y="3230" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e201 = e149 - e151 + 45796 · e16/3394198120504009 + e200 + e30 · sin(q2) - 9800344 · cos(q1)/197745123768439076825723 +</text>
+<text x="8" y="3249" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">10968741011680/8201643566591419833241452171716217586649</text>
+<text x="8" y="3268" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e202 = -e198 + 214 · e199/58259747 + e201</text>
+<text x="8" y="3287" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e203 = e202 · cos(q6)</text>
+<text x="8" y="3306" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e204 = 43491 · e203/200000</text>
+<text x="8" y="3325" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e205 = 203728710747 · e199/582597470000000</text>
+<text x="8" y="3344" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e206 = -203728710747 · e192 · cos(q5)/582597470000000 - 43491 · e196 · sin(q6)/200000 + e204 + e205</text>
+<text x="8" y="3363" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e207 = -12605866924514932566240266253 · e103 · cos(q3)/988725618842195384128615000000 - 10670001189842967636971 · e147 ·</text>
+<text x="8" y="3382" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">sin(q4)/33941981205040090000000 + 12605866924514932566240266253 · e150/988725618842195384128615000000 + e186 + e206</text>
+<text x="8" y="3401" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e208 = 1514812294321954873766927311043127713 · e16/3600181525385296000243807835025312500 + e207</text>
+<text x="8" y="3420" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e212 = 1179 · e197/125000</text>
+<text x="8" y="3439" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e213 = 272313 · e163/1000000</text>
+<text x="8" y="3458" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e214 = 92849762911 · e150/7282468375000</text>
+<text x="8" y="3477" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e215 = -92849762911 · e103 · cos(q3)/7282468375000 - 272313 · e147 · sin(q4)/1000000 + 714071360852666283979 · e16/1697099060252004500000 - e192</text>
+<text x="8" y="3496" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">· sin(q5)/1000000 - 1179 · e193 · sin(q5)/125000 - e193 · cos(q5)/1000000 + e212 + e213 + e214</text>
+<text x="8" y="3515" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e218 = 45483 · e203/1000000</text>
+<text x="8" y="3534" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e219 = 196501 · e199/20000000</text>
+<text x="8" y="3553" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e220 = 915726600091 · e163/2912987350000</text>
+<text x="8" y="3572" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e221 = 4327470534549810821 · e150/339419812050400900000</text>
+<text x="8" y="3591" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e222 = -4327470534549810821 · e103 · cos(q3)/339419812050400900000 - 915726600091 · e147 · sin(q4)/2912987350000 + 8320323364655626792619033079 ·</text>
+<text x="8" y="3610" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e16/19774512376843907682572300000 - 196501 · e192 · cos(q5)/20000000 - 45483 · e196 · sin(q6)/1000000 - e196 · cos(q6)/1000000 - e202 ·</text>
+<text x="8" y="3629" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">sin(q6)/1000000 + e218 + e219 + e220 + e221</text>
+<text x="8" y="3648" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e224 = -45796 · e112/3394198120504009 + 45796 · e157/3394198120504009 + e171 - e172 + e179 - e181 - 9800344 · e20/197745123768439076825723 -</text>
+<text x="8" y="3667" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">51255799120 · e6/140777191610382719877610388038867 + 10968741011680 · cos(q1)/8201643566591419833241452171716217586649 +</text>
+<text x="8" y="3686" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">448816553824/671186127433668551981811784912615823507</text>
+<text x="8" y="3705" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e225 = 214 · e178 · sin(q6)/58259747 - 214 · e185/58259747 - e224</text>
+<text x="8" y="3724" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e226 = e178 · cos(q6)</text>
+<text x="8" y="3743" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e227 = e184 · sin(q6)</text>
+<text x="8" y="3762" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e228 = e226 + e227</text>
+<text x="8" y="3781" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e229 = e228 · sin(q7)</text>
+<text x="8" y="3800" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e230 = e228 · cos(q7)</text>
+<text x="8" y="3819" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e231 = e225 · sin(q7)</text>
+<text x="8" y="3838" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e232 = e196 · sin(q6)</text>
+<text x="8" y="3857" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e233 = e197 - e199</text>
+<text x="8" y="3876" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e234 = 45796 · e111/3394198120504009 - 45796 · e150/3394198120504009 + 9800344 · e16/197745123768439076825723 + e187 - e189 + e233 + e86 ·</text>
+<text x="8" y="3895" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">sin(q2) - 2097273616 · cos(q1)/11520580881232947200780185072081 + 2347310576499520/477825679173793771855429193436787392395121317803</text>
+<text x="8" y="3914" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e235 = -214 · e203/58259747 + 214 · e232/58259747 + e234</text>
+<text x="8" y="3933" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e236 = e196 · cos(q6)</text>
+<text x="8" y="3952" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e237 = e202 · sin(q6)</text>
+<text x="8" y="3971" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e238 = e236 + e237</text>
+<text x="8" y="3990" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e239 = e238 · sin(q7)</text>
+<text x="8" y="4009" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e240 = e238 · cos(q7)</text>
+<text x="8" y="4028" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e241 = e235 · sin(q7)</text>
+<text x="8" y="4047" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e242 = -33 · e235 · cos(q7)/250000 + 33 · e239/250000 + 93 · e240/1000000 + 93 · e241/1000000</text>
+<text x="8" y="4066" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e243 = -25767 · e196 · sin(q6)/200000 + 25767 · e203/200000 + e242</text>
+<text x="8" y="4085" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e244 = -203918357547 · e192 · cos(q5)/582597470000000 + 203918357547 · e199/582597470000000 + e243</text>
+<text x="8" y="4104" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e245 = -10670001189802383221771 · e147 · sin(q4)/33941981205040090000000 + 10670001189802383221771 · e163/33941981205040090000000 + e244</text>
+<text x="8" y="4123" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e246 = -12605866924514936908772692653 · e103 · cos(q3)/988725618842195384128615000000 + 12605866924514936908772692653 ·</text>
+<text x="8" y="4142" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e150/988725618842195384128615000000 + e245</text>
+<text x="8" y="4161" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e247 = 1514812294321954873766869229671924613 · e16/3600181525385296000243807835025312500 + e246</text>
+<text x="8" y="4180" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e482 = -e22 - 4979 · e6/50000 + 11 · sin(q1) · cos(q2)/250000 - 6639 · cos(q1)/500000 + 371525079/1036895804343019075000</text>
+<text x="8" y="4199" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e483 = e482 · sin(q1)</text>
+<text x="8" y="4218" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e484 = -e8 - 6639 · sin(q1)/500000</text>
+<text x="8" y="4237" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e485 = e101 · e484</text>
+<text x="8" y="4256" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e487 = -e115 - 20517 · e6/62500 - 371380658237 · cos(q1)/58259747000000 + 20782833015600757/120818574452771585051348050000</text>
+<text x="8" y="4275" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e488 = e487 · sin(q1)</text>
+<text x="8" y="4294" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e489 = -e36 - 371380658237 · sin(q1)/58259747000000</text>
+<text x="8" y="4313" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e490 = e101 · e489</text>
+<text x="8" y="4332" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e492 = -e168 - 6128341984109 · e6/14564936750000 - 21635390088187466111 · cos(q1)/3394198120504009000000 +</text>
+<text x="8" y="4351" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">1210738064725058791037671/7038859580519135993880519401943350000</text>
+<text x="8" y="4370" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e493 = e492 · sin(q1)</text>
+<text x="8" y="4389" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e494 = -e53 - 21635390088187466111 · sin(q1)/3394198120504009000000</text>
+<text x="8" y="4408" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e495 = e101 · e494</text>
+<text x="8" y="4427" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e497 = -e215 - 714071360852666283979 · e6/1697099060252004500000 - 1260472352761080783144912993 · cos(q1)/197745123768439076825723000000 +</text>
+<text x="8" y="4446" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">70537293332862841705572476001273/410082178329570991662072608585810879332450000</text>
+<text x="8" y="4465" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e498 = e497 · sin(q1)</text>
+<text x="8" y="4484" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e499 = e70 - 1260472352761080783144912993 · sin(q1)/197745123768439076825723000000</text>
+<text x="8" y="4503" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e500 = e101 · e499</text>
+<text x="8" y="4522" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e502 = -e208 - 1514812294321954873766927311043127713 · e6/3600181525385296000243807835025312500 - 21391464453444626073484819829785564613830913 ·</text>
+<text x="8" y="4541" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">cos(q1)/3355930637168342759909058924563079117535000000 +</text>
+<text x="8" y="4560" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">1197087742279214719698284002494629981354591722393/6959500794692098544618256346510323493432373002377343960250000</text>
+<text x="8" y="4579" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e503 = e502 · sin(q1)</text>
+<text x="8" y="4598" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e504 = -e93 - 21391464453444626073484819829785564613830913 · sin(q1)/3355930637168342759909058924563079117535000000</text>
+<text x="8" y="4617" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e505 = e101 · e504</text>
+<text x="8" y="4636" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e507 = -e222 - 8320323364655626792619033079 · e6/19774512376843907682572300000 - 2937392014894211754608630022525667 ·</text>
+<text x="8" y="4655" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">cos(q1)/460823235249317888031207402883240000 + 164379394545494983999653544690558850987/955651358347587543710858386873574784790242635606000</text>
+<text x="8" y="4674" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e508 = e507 · sin(q1)</text>
+<text x="8" y="4693" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e509 = e123 - 2937392014894211754608630022525667 · sin(q1)/460823235249317888031207402883240000</text>
+<text x="8" y="4712" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e510 = e101 · e509</text>
+<text x="8" y="4731" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e512 = -e247 - 1514812294321954873766869229671924613 · e6/3600181525385296000243807835025312500 - 21391464453444626073484820028656179613245313 ·</text>
+<text x="8" y="4750" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">cos(q1)/3355930637168342759909058924563079117535000000 +</text>
+<text x="8" y="4769" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">1197087742279214719698284013623628467336820960793/6959500794692098544618256346510323493432373002377343960250000</text>
+<text x="8" y="4788" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e513 = e512 · sin(q1)</text>
+<text x="8" y="4807" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e514 = -e141 - 21391464453444626073484820028656179613245313 · sin(q1)/3355930637168342759909058924563079117535000000</text>
+<text x="8" y="4826" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e515 = e101 · e514</text>
+<text x="8" y="4845" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e517 = e108 · e482</text>
+<text x="8" y="4864" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e518 = -11 · e19/250000 - 4979 · e20/50000 - 2604017 · e6/3559561645000 + 5753 · sin(q1) · cos(q2)/17797808225000 - 3472197 ·</text>
+<text x="8" y="4883" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">cos(q1)/35595616450000 - 710373/14564936750000</text>
+<text x="8" y="4902" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e520 = e108 · e487</text>
+<text x="8" y="4921" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e521 = 11 · e105/250000 + 11 · e110/250000 + 6641 · e112/1000000 - 6641 · e98 · sin(q3)/1000000</text>
+<text x="8" y="4940" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e522 = -20517 · e20/62500 - e521 - 10730391 · e6/4449452056250 - 194232084257951 · cos(q1)/4147583217372076300000 -</text>
+<text x="8" y="4959" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">39737730431359/1697099060252004500000</text>
+<text x="8" y="4978" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e524 = e108 · e492</text>
+<text x="8" y="4997" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e525 = -37739 · e146 · sin(q4)/500000 + 9 · e156/500000 + 9 · e162/500000 + 37739 · e164/500000</text>
+<text x="8" y="5016" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e526 = -21381 · e109 · cos(q3)/1000000 + 21381 · e157/1000000 + e525</text>
+<text x="8" y="5035" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e527 = -6128341984109 · e20/14564936750000 - e526 - 3205122857689007 · e6/1036895804343019075000 - 11315309016122044776053 ·</text>
+<text x="8" y="5054" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">cos(q1)/241637148905543170102696100000 - 2314986739436058873877/98872561884219538412861500000</text>
+<text x="8" y="5073" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e529 = e108 · e502</text>
+<text x="8" y="5092" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e530 = 12605866924514932566240266253 · e157/988725618842195384128615000000</text>
+<text x="8" y="5111" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e531 = 203728710747 · e179/582597470000000</text>
+<text x="8" y="5130" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e532 = 10670001189842967636971 · e164/33941981205040090000000</text>
+<text x="8" y="5149" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e533 = 43491 · e185/200000</text>
+<text x="8" y="5168" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e534 = -43491 · e178 · sin(q6)/200000 + e533</text>
+<text x="8" y="5187" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e535 = -10670001189842967636971 · e146 · sin(q4)/33941981205040090000000 - 203728710747 · e174 · cos(q5)/582597470000000 + e531 + e532 + e534</text>
+<text x="8" y="5206" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e536 = 12605866924514932566240266253 · e109 · cos(q3)/988725618842195384128615000000 - 1514812294321954873766927311043127713 ·</text>
+<text x="8" y="5225" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e20/3600181525385296000243807835025312500 - e530 - e535 - 792246829930382398980102983675555793899 ·</text>
+<text x="8" y="5244" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e6/256301361455981869788795380366131799582781250 - 11187735909151539436432560770977850293033567499 ·</text>
+<text x="8" y="5263" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">cos(q1)/238912839586896885927714596718393696197560658901500000 -</text>
+<text x="8" y="5282" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">2288886696518574989862875721787055413679907691/97757834935488222800791757976568537464286181822500000</text>
+<text x="8" y="5301" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e538 = e108 · e497</text>
+<text x="8" y="5320" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e539 = 1179 · e181/125000</text>
+<text x="8" y="5339" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e540 = 272313 · e164/1000000</text>
+<text x="8" y="5358" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e541 = 92849762911 · e157/7282468375000</text>
+<text x="8" y="5377" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e542 = 92849762911 · e109 · cos(q3)/7282468375000 + 272313 · e146 · sin(q4)/1000000 + e174 · sin(q5)/1000000 + 1179 · e175 · sin(q5)/125000 +</text>
+<text x="8" y="5396" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e175 · cos(q5)/1000000 - 714071360852666283979 · e20/1697099060252004500000 - e539 - e540 - e541 - 373459321725944466521017 ·</text>
+<text x="8" y="5415" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e6/120818574452771585051348050000 - 659227040494045249584789495339 · cos(q1)/14077719161038271987761038803886700000 -</text>
+<text x="8" y="5434" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">134870541745435643796505690251/5760290440616473600390092536040500000</text>
+<text x="8" y="5453" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e544 = e108 · e507</text>
+<text x="8" y="5472" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e545 = 45483 · e185/1000000</text>
+<text x="8" y="5491" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e546 = 196501 · e179/20000000</text>
+<text x="8" y="5510" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e547 = 915726600091 · e164/2912987350000</text>
+<text x="8" y="5529" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e548 = 4327470534549810821 · e157/339419812050400900000</text>
+<text x="8" y="5548" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e549 = 4327470534549810821 · e109 · cos(q3)/339419812050400900000 + 915726600091 · e146 · sin(q4)/2912987350000 + 196501 · e174 ·</text>
+<text x="8" y="5567" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">cos(q5)/20000000 + 45483 · e178 · sin(q6)/1000000 + e178 · cos(q6)/1000000 + e184 · sin(q6)/1000000 - 8320323364655626792619033079 ·</text>
+<text x="8" y="5586" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e20/19774512376843907682572300000 - e545 - e546 - e547 - e548 - 4351529119714892812539754300317 · e6/1407771916103827198776103880388670000 -</text>
+<text x="8" y="5605" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">1536256023789672747660313501780923841 · cos(q1)/32806574266365679332965808686864870346596000 -</text>
+<text x="8" y="5624" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">314300945593680657743123412410246369/13423722548673371039636235698252316470140000</text>
+<text x="8" y="5643" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e551 = e108 · e512</text>
+<text x="8" y="5662" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e552 = -33 · e225 · cos(q7)/250000 + 33 · e229/250000 + 93 · e230/1000000 + 93 · e231/1000000</text>
+<text x="8" y="5681" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e553 = -25767 · e178 · sin(q6)/200000 + 25767 · e185/200000 + e552</text>
+<text x="8" y="5700" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e554 = -203918357547 · e174 · cos(q5)/582597470000000 + 203918357547 · e179/582597470000000 + e553</text>
+<text x="8" y="5719" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e555 = -10670001189802383221771 · e146 · sin(q4)/33941981205040090000000 + 10670001189802383221771 · e164/33941981205040090000000 + e554</text>
+<text x="8" y="5738" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e556 = -12605866924514936908772692653 · e109 · cos(q3)/988725618842195384128615000000 + 12605866924514936908772692653 ·</text>
+<text x="8" y="5757" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e157/988725618842195384128615000000 + e555</text>
+<text x="8" y="5776" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e557 = -1514812294321954873766869229671924613 · e20/3600181525385296000243807835025312500 - e556 - 792246829930382398980072607118416572599 ·</text>
+<text x="8" y="5795" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e6/256301361455981869788795380366131799582781250 - 11187735909151539436432560874987181937727298699 ·</text>
+<text x="8" y="5814" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">cos(q1)/238912839586896885927714596718393696197560658901500000 -</text>
+<text x="8" y="5833" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">2288886696518574989862875743066211218617248491/97757834935488222800791757976568537464286181822500000</text>
+<text x="8" y="5852" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e559 = e518 · sin(q1)</text>
+<text x="8" y="5871" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e561 = e522 · sin(q1)</text>
+<text x="8" y="5890" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e563 = e527 · sin(q1)</text>
+<text x="8" y="5909" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e565 = e536 · sin(q1)</text>
+<text x="8" y="5928" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e567 = e542 · sin(q1)</text>
+<text x="8" y="5947" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e569 = e549 · sin(q1)</text>
+<text x="8" y="5966" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e571 = e557 · sin(q1)</text>
+<text x="8" y="5985" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e804 = 6781 · e108 · e499/10000 - 6781 · e567/10000</text>
+<text x="8" y="6004" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e805 = 6781 · e108 · e509/10000 - 6781 · e569/10000</text>
+<text x="8" y="6023" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e806 = 6781 · e498/10000 - 6781 · e500/10000</text>
+<text x="8" y="6042" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e807 = 6781 · e508/10000 - 6781 · e510/10000</text>
+<text x="8" y="6061" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e808 = 6781 · e101 · e542/10000 - 6781 · e538/10000</text>
+<text x="8" y="6080" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e809 = 6781 · e101 · e549/10000 - 6781 · e544/10000</text>
+<text x="8" y="6099" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e810 = 4651 · e108 · e494/5000 - 4651 · e563/5000</text>
+<text x="8" y="6118" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e811 = 4651 · e493/5000 - 4651 · e495/5000</text>
+<text x="8" y="6137" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e812 = 4651 · e101 · e527/5000 - 4651 · e524/5000</text>
+<text x="8" y="6156" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e813 = 2909 · e559/2500</text>
+<text x="8" y="6175" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e814 = 2909 · e108 · e484/2500 - e813</text>
+<text x="8" y="6194" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e815 = 2909 · e108 · e489/2500 - 2909 · e561/2500</text>
+<text x="8" y="6213" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e816 = 2909 · e483/2500 - 2909 · e485/2500</text>
+<text x="8" y="6232" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e817 = 2909 · e488/2500 - 2909 · e490/2500</text>
+<text x="8" y="6251" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e818 = 2909 · e101 · e518/2500 - 2909 · e517/2500</text>
+<text x="8" y="6270" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e819 = 2909 · e101 · e522/2500 - 2909 · e520/2500</text>
+<text x="8" y="6289" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e820 = 91 · e108 · e514/250 - 91 · e571/250</text>
+<text x="8" y="6308" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e821 = 91 · e513/250 - 91 · e515/250</text>
+<text x="8" y="6327" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e822 = 91 · e101 · e557/250 - 91 · e551/250</text>
+<text x="8" y="6346" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e823 = 2 · e108 · e504/25 - 2 · e565/25</text>
+<text x="8" y="6365" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e824 = 2 · e503/25 - 2 · e505/25</text>
+<text x="8" y="6384" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e825 = 2 · e101 · e536/25 - 2 · e529/25</text>
+<text x="8" y="6403" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">e1811 = e804 · g_y + e805 · g_y + e806 · g_z + e807 · g_z + e808 · g_x + e809 · g_x + e810 · g_y + e811 · g_z + e812 · g_x + e814 · g_y + e815 ·</text>
+<text x="8" y="6422" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">g_y + e816 · g_z + e817 · g_z + e818 · g_x + e819 · g_x + e820 · g_y + e821 · g_z + e822 · g_x + e823 · g_y + e824 · g_z + e825 · g_x</text>
+<text x="8" y="6441" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">g_{2} = -e1811</text>
+</svg>

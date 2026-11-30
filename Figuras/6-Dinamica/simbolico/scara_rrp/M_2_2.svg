@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500px" height="81px" viewBox="0 0 1500 81">
+<rect width="100%" height="100%" fill="white"/>
+<text x="8" y="19" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">M_{2,2} =</text>
+<text x="8" y="38" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">15017 · sin(q1)^2 · sin(q2)^2/160000 + 15017 · sin(q1)^2 · cos(q2)^2/160000 + 15017 · sin(q2)^2 · cos(q1)^2/160000 + 15017 · cos(q1)^2 ·</text>
+<text x="8" y="57" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">cos(q2)^2/160000 + 11336569/500000000</text>
+</svg>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500px" height="347px" viewBox="0 0 1500 347">
+<rect width="100%" height="100%" fill="white"/>
+<text x="8" y="19" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">g_{4} =</text>
+<text x="8" y="38" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">-13828193 · g_x · sin(q2) · sin(q3) · sin(q4) · sin(q5) · cos(q1)/200000000 - 1940223 · g_x · sin(q2) · sin(q3) · cos(q1) · cos(q4)/10000000 -</text>
+<text x="8" y="57" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">1940223 · g_x · sin(q2) · sin(q4) · cos(q1) · cos(q3)/10000000 + 13828193 · g_x · sin(q2) · sin(q5) · cos(q1) · cos(q3) · cos(q4)/200000000 -</text>
+<text x="8" y="76" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">1940223 · g_x · sin(q3) · sin(q4) · cos(q1) · cos(q2)/10000000 + 13828193 · g_x · sin(q3) · sin(q5) · cos(q1) · cos(q2) · cos(q4)/200000000 +</text>
+<text x="8" y="95" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">13828193 · g_x · sin(q4) · sin(q5) · cos(q1) · cos(q2) · cos(q3)/200000000 + 1940223 · g_x · cos(q1) · cos(q2) · cos(q3) · cos(q4)/10000000 -</text>
+<text x="8" y="114" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">13828193 · g_y · sin(q1) · sin(q2) · sin(q3) · sin(q4) · sin(q5)/200000000 - 1940223 · g_y · sin(q1) · sin(q2) · sin(q3) · cos(q4)/10000000 -</text>
+<text x="8" y="133" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">1940223 · g_y · sin(q1) · sin(q2) · sin(q4) · cos(q3)/10000000 + 13828193 · g_y · sin(q1) · sin(q2) · sin(q5) · cos(q3) · cos(q4)/200000000 -</text>
+<text x="8" y="152" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">1940223 · g_y · sin(q1) · sin(q3) · sin(q4) · cos(q2)/10000000 + 13828193 · g_y · sin(q1) · sin(q3) · sin(q5) · cos(q2) · cos(q4)/200000000 +</text>
+<text x="8" y="171" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">13828193 · g_y · sin(q1) · sin(q4) · sin(q5) · cos(q2) · cos(q3)/200000000 + 1940223 · g_y · sin(q1) · cos(q2) · cos(q3) · cos(q4)/10000000 +</text>
+<text x="8" y="190" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">1940223 · g_z · sin(q1)^2 · sin(q2) · sin(q3) · sin(q4)/10000000 - 13828193 · g_z · sin(q1)^2 · sin(q2) · sin(q3) · sin(q5) · cos(q4)/200000000 -</text>
+<text x="8" y="209" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">13828193 · g_z · sin(q1)^2 · sin(q2) · sin(q4) · sin(q5) · cos(q3)/200000000 - 1940223 · g_z · sin(q1)^2 · sin(q2) · cos(q3) · cos(q4)/10000000 -</text>
+<text x="8" y="228" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">13828193 · g_z · sin(q1)^2 · sin(q3) · sin(q4) · sin(q5) · cos(q2)/200000000 - 1940223 · g_z · sin(q1)^2 · sin(q3) · cos(q2) · cos(q4)/10000000 -</text>
+<text x="8" y="247" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">1940223 · g_z · sin(q1)^2 · sin(q4) · cos(q2) · cos(q3)/10000000 + 13828193 · g_z · sin(q1)^2 · sin(q5) · cos(q2) · cos(q3) · cos(q4)/200000000 +</text>
+<text x="8" y="266" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">1940223 · g_z · sin(q2) · sin(q3) · sin(q4) · cos(q1)^2/10000000 - 13828193 · g_z · sin(q2) · sin(q3) · sin(q5) · cos(q1)^2 · cos(q4)/200000000 -</text>
+<text x="8" y="285" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">13828193 · g_z · sin(q2) · sin(q4) · sin(q5) · cos(q1)^2 · cos(q3)/200000000 - 1940223 · g_z · sin(q2) · cos(q1)^2 · cos(q3) · cos(q4)/10000000 -</text>
+<text x="8" y="304" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">13828193 · g_z · sin(q3) · sin(q4) · sin(q5) · cos(q1)^2 · cos(q2)/200000000 - 1940223 · g_z · sin(q3) · cos(q1)^2 · cos(q2) · cos(q4)/10000000 -</text>
+<text x="8" y="323" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">1940223 · g_z · sin(q4) · cos(q1)^2 · cos(q2) · cos(q3)/10000000 + 13828193 · g_z · sin(q5) · cos(q1)^2 · cos(q2) · cos(q3) · cos(q4)/200000000</text>
+</svg>

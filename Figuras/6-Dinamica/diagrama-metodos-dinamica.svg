@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">Comparación de las formulaciones de Euler–Lagrange y Newton–Euler</title>
+<desc id="desc">Ambas rutas usan la misma geometría, parámetros inerciales y estado articular. Euler–Lagrange parte de las energías; Newton–Euler propaga velocidades y aceleraciones hacia delante y fuerzas y momentos hacia atrás. Ambas producen la misma ecuación dinámica.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
+  <style>
+    .title{font:700 28px sans-serif;fill:#0f172a}.lane{font:700 23px sans-serif;fill:#0f172a}.box{fill:#fff;stroke:#64748b;stroke-width:2;rx:12}.shared{fill:#eaf2ff;stroke:#3973ac;stroke-width:2;rx:12}.energy{fill:#fff7e6;stroke:#d69e2e;stroke-width:2;rx:12}.recursive{fill:#eaf8f1;stroke:#2f855a;stroke-width:2;rx:12}.out{fill:#eef2ff;stroke:#4f46e5;stroke-width:2.5;rx:14}.text{font:17px sans-serif;fill:#1e293b}.small{font:15px sans-serif;fill:#334155}.arrow{fill:none;stroke:#475569;stroke-width:2.3;marker-end:url(#arrow)}.divider{stroke:#cbd5e1;stroke-width:1.5;stroke-dasharray:7 7}
+  </style>
+</defs>
+<rect width="1200" height="720" fill="#f8fafc"/>
+<text x="600" y="42" text-anchor="middle" class="title">Dos formulaciones, una misma dinámica del manipulador</text>
+<rect x="250" y="65" width="700" height="88" class="shared"/>
+<text x="600" y="98" text-anchor="middle" class="lane">Datos comunes del modelo y del estado</text>
+<text x="600" y="127" text-anchor="middle" class="text">Geometría · masas · centros de masa · inercias · gravedad · q, q̇, q̈</text>
+<path d="M600 153 V175 H290 V196" class="arrow"/><path d="M600 175 H910 V196" class="arrow"/>
+<line x1="600" y1="190" x2="600" y2="557" class="divider"/>
+<text x="300" y="218" text-anchor="middle" class="lane">Euler–Lagrange</text>
+<text x="900" y="218" text-anchor="middle" class="lane">Newton–Euler</text>
+<rect x="70" y="240" width="460" height="82" class="energy"/>
+<text x="300" y="273" text-anchor="middle" class="text">Cinemática de cuerpos y centros de masa</text>
+<text x="300" y="299" text-anchor="middle" class="small">Jacobianos lineales y angulares</text>
+<path d="M300 322 V347" class="arrow"/>
+<rect x="70" y="350" width="460" height="82" class="energy"/>
+<text x="300" y="383" text-anchor="middle" class="text">Energía cinética T(q,q̇) y potencial U(q)</text>
+<text x="300" y="409" text-anchor="middle" class="small">L = T − U</text>
+<path d="M300 432 V457" class="arrow"/>
+<rect x="70" y="460" width="460" height="82" class="energy"/>
+<text x="300" y="493" text-anchor="middle" class="text">Ecuaciones de Euler–Lagrange</text>
+<text x="300" y="519" text-anchor="middle" class="small">Derivadas respecto a q y q̇</text>
+<path d="M900 322 V347" class="arrow"/>
+<rect x="670" y="350" width="460" height="82" class="recursive"/>
+<text x="900" y="383" text-anchor="middle" class="text">Recursión hacia delante</text>
+<text x="900" y="409" text-anchor="middle" class="small">Velocidades y aceleraciones por eslabón</text>
+<path d="M900 432 V457" class="arrow"/>
+<rect x="670" y="460" width="460" height="82" class="recursive"/>
+<text x="900" y="493" text-anchor="middle" class="text">Recursión hacia atrás</text>
+<text x="900" y="519" text-anchor="middle" class="small">Fuerzas y momentos; proyección sobre cada joint</text>
+<path d="M300 542 V575 H600 V601" class="arrow"/><path d="M900 542 V575 H600 V601" class="arrow"/>
+<rect x="210" y="605" width="780" height="78" class="out"/>
+<text x="600" y="637" text-anchor="middle" class="lane">M(q) q̈ + c(q,q̇) + g(q) = τ</text>
+<text x="600" y="664" text-anchor="middle" class="small">Se comparan expresiones simbólicas con las mismas entradas y parámetros</text>
+</svg>

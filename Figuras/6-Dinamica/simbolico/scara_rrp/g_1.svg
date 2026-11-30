@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500px" height="81px" viewBox="0 0 1500 81">
+<rect width="100%" height="100%" fill="white"/>
+<text x="8" y="19" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">g_{1} =</text>
+<text x="8" y="38" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">12241 · g_x · sin(q1) · cos(q2)/20000 + 3473 · g_x · sin(q1)/2500 + 12241 · g_x · sin(q2) · cos(q1)/20000 + 12241 · g_y · sin(q1) · sin(q2)/20000</text>
+<text x="8" y="57" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#1f2328">- 12241 · g_y · cos(q1) · cos(q2)/20000 - 3473 · g_y · cos(q1)/2500</text>
+</svg>
