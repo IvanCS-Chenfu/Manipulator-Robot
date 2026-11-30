@@ -1,6 +1,6 @@
 # Trabajo Final: cinemática desde URDF
 
-Workspace ROS 2 para seleccionar uno de los URDF incluidos, construir la cadena articular y demostrar MCD y Jacobiano en Gazebo/RViz2. El MCI obtenido desde el URDF se desarrollará en el Trabajo Final; las soluciones teóricas y el nodo MCI con ecuaciones DH1 predefinidas pertenecen al apartado `3-MCI`.
+Workspace ROS 2 para seleccionar uno de los URDF incluidos, construir la cadena articular y demostrar MCD, Jacobiano y MCI en Gazebo/RViz2. El apartado `3-MCI` conserva sus métodos basados en modelos explícitos; aquí el solver DLS usa directamente la cadena del URDF.
 
 ## Contenido actual
 
@@ -11,7 +11,10 @@ Workspace ROS 2 para seleccionar uno de los URDF incluidos, construir la cadena 
 - `manipulator_gz_joint_state_bridge`: convierte el mensaje `gz.msgs.Model` de Gazebo Transport a `sensor_msgs/JointState` en `/joint_states`.
 - `mcd_frames`: nodo ROS 2 que lee `sensor_msgs/JointState`, calcula los marcos y publica `visualization_msgs/MarkerArray`.
 - `manipulator_jacobian`: nodo ROS 2 que calcula el Jacobiano en la configuración recibida y publica la matriz numérica `6×n` en `/manipulator/jacobian` como `std_msgs/Float64MultiArray`.
+- `manipulator_ik`: nodo ROS 2 que resuelve una pose completa con DLS desde la cadena URDF, usando como semilla el estado actual, respetando límites y conservando la mejor configuración si no alcanza el objetivo.
+- `manipulator_gz_teleport`: plugin Gazebo para aplicar la solución articular como un salto instantáneo y mantenerla fija durante la captura.
 - `mcd.launch.py`: abre Gazebo e inicia el puente de estados, los nodos MCD y Jacobiano y RViz2.
+- `ik.launch.py`: abre la misma escena, ejecuta MCD, Jacobiano y MCI y verifica el resultado leído de Gazebo.
 
 Los marcadores se publican en el marco configurado `mcd_world`; su posición procede del MCD y de `base_pose`. El launch publica un transformado identidad de `world` a `mcd_world` para que RViz2 tenga un marco fijo válido. El nodo MCD no consume `/tf`, `/tf_static` ni transformaciones del URDF: calcula los sistemas de referencia con el URDF y las posiciones articulares que Gazebo publica.
 
@@ -42,12 +45,24 @@ source "/ruta/a/ROS2Jazzy/ros2-linux/ros2-linux/setup.bash"
 export COLCON_PYTHON_EXECUTABLE=/usr/bin/python3
 source "/ruta/a/GazeboHarmonic/install/local_setup.bash"
 cd repo/Ejercicios/13-Trabajo_Final/Gazebo
-colcon build --merge-install
+colcon build
 source install/setup.bash
 ros2 launch manipulator_mcd mcd.launch.py
 ```
 
 El launch MCD inicia Gazebo, el puente que convierte el estado articular de Gazebo a `/joint_states`, el nodo MCD, el nodo Jacobiano y RViz2. En `src/manipulator_mcd/config/mcd.yaml`, cambia `robot` a `scara_rrp`, `ur5e` o `kinova_gen3` para elegir el brazo. El Jacobiano se calcula al recibir cada estado articular y queda disponible en `/manipulator/jacobian`.
+
+### MCI genérico desde URDF
+
+Configura `robot` y `target_pose` en `src/manipulator_ik/config/ik.yaml`. La pose se expresa respecto a `base_link` como `[x, y, z, roll, pitch, yaw]`, con posición en metros y orientación en radianes. Ejecuta:
+
+```bash
+ros2 launch manipulator_ik ik.launch.py
+```
+
+El nodo espera el estado completo en `/joint_states`, resuelve desde esa configuración, imprime la solución y el residuo, y envía los joints al plugin para teletransportarlos. El Jacobiano geométrico y la FK se recalculan desde el URDF en cada iteración; no se emplean tablas DH particulares ni una solución precalculada. `ALCANZADA` significa que posición y orientación quedan dentro de sus tolerancias. Si no, el nodo envía la mejor aproximación hallada y reporta `NO ALCANZADA` con el error medido en Gazebo. Un residuo no prueba por sí solo que la causa sea la geometría: también pueden intervenir límites articulares, singularidades o convergencia local.
+
+`orientation_scale` (m/rad) controla la importancia relativa del error angular frente al lineal al elegir la mejor aproximación. En SCARA, el solver conserva los seis componentes del objetivo, pero la orientación no realizable queda como residuo y se declara el objetivo no alcanzado.
 
 Para ejecutar Gazebo sin interfaz gráfica ni RViz (por ejemplo, en un servidor):
 
@@ -68,7 +83,3 @@ La convención puede cambiarse en ejecución sin reiniciar Gazebo:
 ```bash
 ros2 param set /mcd_frames dh_convention dh2
 ```
-
-## MCI previsto para el Trabajo Final
-
-Este workspace todavía no deriva el MCI desde el URDF. En el [apartado 3-MCI](https://github.com/IvanCS-Chenfu/Manipulator-Robot/wiki/Cinematica-y-restricciones), el solver usa ecuaciones DH1 explícitas y una selección de robot/método por YAML. El Trabajo Final ampliará el núcleo común para leer el URDF o consumir los modelos ya calculados y construir el MCI a partir de ellos.

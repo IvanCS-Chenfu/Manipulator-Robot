@@ -1,4 +1,7 @@
 build/
 install/
 log/
+build_*/
+install_*/
+log_*/
 __pycache__/

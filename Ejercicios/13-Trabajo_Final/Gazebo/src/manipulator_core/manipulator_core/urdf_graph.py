@@ -325,3 +325,15 @@ def joint_motion(joint: JointSpec, q: float) -> np.ndarray:
         result[:3, 3] = joint.axis * q
         return result
     return np.eye(4)
+
+
+def forward_kinematics(graph: KinematicGraph, positions: dict[str, float]) -> np.ndarray:
+    """Pose base-efector evaluada directamente en la cadena URDF."""
+    transform = np.eye(4)
+    for joint in graph.fixed_and_movable_chain:
+        transform = transform @ joint.origin
+        if joint.kind != "fixed":
+            if joint.name not in positions:
+                raise KeyError(f"Falta la posición del joint {joint.name!r}")
+            transform = transform @ joint_motion(joint, float(positions[joint.name]))
+    return transform

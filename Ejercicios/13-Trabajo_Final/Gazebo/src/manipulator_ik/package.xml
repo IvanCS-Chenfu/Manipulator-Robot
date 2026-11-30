@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>manipulator_ik</name>
+  <version>0.1.0</version>
+  <description>MCI iterativo DLS genérico construido desde URDF para el Trabajo Final.</description>
+  <maintainer email="">Wiki Manipulator-Robot</maintainer>
+  <license>BSD-3-Clause</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>manipulator_core</exec_depend>
+  <exec_depend>manipulator_mcd</exec_depend>
+  <exec_depend>manipulator_gz_joint_state_bridge</exec_depend>
+  <exec_depend>manipulator_gz_teleport</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
