@@ -365,7 +365,8 @@ def iterative_calculator(robot: str, method: str, config_name: str, iterations: 
         delta_start = len(rows) + 1
         rows.append(["Δq sin escala"] + delta_formulas)
         delta_refs = [cell(delta_start, 2+i) for i in range(n)]
-        scale = f"=MIN(1;$B$12/MAX({';'.join('ABS('+ref+')' for ref in delta_refs)}))"
+        max_delta = ";".join("ABS("+ref+")" for ref in delta_refs)
+        scale = f"=IF(MAX({max_delta})<1E-12;1;MIN(1;$B$12/MAX({max_delta})))"
         scale_start = add_vector("Escala del paso (max_step)", [scale])
         scale_ref = cell(scale_start, 2)
         qnext_formulas = [f"={q_refs[i]}+{scale_ref}*{delta_refs[i]}" for i in range(n)]
@@ -722,7 +723,7 @@ def gen3_decoupling_calculator(iterations: int = 10) -> None:
         rows.append(["Δq brazo sin escala", *delta])
         drefs = [cell(delta_row,2+i) for i in range(4)]
         scale_row = add_vector(f"escala max_step — iteración {iteration}", [
-            f"=MIN(1;$B$11/MAX({';'.join('ABS('+ref+')' for ref in drefs)}))"
+            f"=IF(MAX({';'.join('ABS('+ref+')' for ref in drefs)})<1E-12;1;MIN(1;$B$11/MAX({';'.join('ABS('+ref+')' for ref in drefs)})))"
         ])
         scale_ref = cell(scale_row,2)
         qnext = [f"={qrefs[i]}+{scale_ref}*{drefs[i]}" if i<4 else f"={qrefs[i]}" for i in range(7)]
@@ -766,7 +767,7 @@ def gen3_decoupling_calculator(iterations: int = 10) -> None:
         rows.append(["Δq muñeca sin escala", *["=0"]*4, *delta])
         drefs = [cell(delta_row,6+i) for i in range(3)]
         scale_row = add_vector(f"escala max_step — iteración {iteration}", [
-            f"=MIN(1;$B$11/MAX({';'.join('ABS('+ref+')' for ref in drefs)}))"
+            f"=IF(MAX({';'.join('ABS('+ref+')' for ref in drefs)})<1E-12;1;MIN(1;$B$11/MAX({';'.join('ABS('+ref+')' for ref in drefs)})))"
         ])
         scale_ref = cell(scale_row,2)
         qnext = [f"={qrefs[i]}" if i<4 else f"={qrefs[i]}+{scale_ref}*{drefs[i-4]}" for i in range(7)]
