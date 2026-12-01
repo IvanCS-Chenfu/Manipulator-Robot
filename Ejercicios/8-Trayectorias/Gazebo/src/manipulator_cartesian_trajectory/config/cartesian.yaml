@@ -1,0 +1,16 @@
+max_iterations: 300
+position_tolerance: 0.0001
+orientation_tolerance: 0.001
+damping: 0.05
+orientation_scale: 0.25
+max_step: 0.2
+singularity_threshold: 0.0001
+max_angular_increment: 0.25
+max_prismatic_increment: 0.02
+maximum_path_position_error: 0.002
+maximum_path_orientation_error: 0.02
+default_points: 101
+minimum_points: 2
+maximum_points: 1001
+maximum_duration: 30.0
+settled_velocity_tolerance: 0.02
