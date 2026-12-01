@@ -1,0 +1,14 @@
+# Modelo a usar y cadena base-efector; no inicia Gazebo ni lee /joint_states.
+robot: ur5e  # scara_rrp, ur5e o kinova_gen3
+service_name: /manipulator/compute_dynamics
+gravity_base: [0.0, 0.0, -9.81]  # m/s^2, expresada en base_link
+chains:
+  scara_rrp:
+    base_link: base_link
+    tip_link: tool_slider
+  ur5e:
+    base_link: base_link
+    tip_link: tool0
+  kinova_gen3:
+    base_link: base_link
+    tip_link: end_effector_link

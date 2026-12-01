@@ -12,6 +12,8 @@ Workspace ROS 2 para seleccionar uno de los URDF incluidos, construir la cadena 
 - `mcd_frames`: nodo ROS 2 que lee `sensor_msgs/JointState`, calcula los marcos y publica `visualization_msgs/MarkerArray`.
 - `manipulator_jacobian`: nodo ROS 2 que calcula el Jacobiano en la configuración recibida y publica la matriz numérica `6×n` en `/manipulator/jacobian` como `std_msgs/Float64MultiArray`.
 - `manipulator_ik`: nodo ROS 2 que resuelve una pose completa con DLS desde la cadena URDF, usando como semilla el estado actual, respetando límites y conservando la mejor configuración si no alcanza el objetivo.
+- `manipulator_dynamics`: servicio propio que inicializa el modelo inercial del URDF y calcula numéricamente CRBA y RNEA para el estado que el cliente solicita.
+- `manipulator_dynamics_interfaces`: define el servicio `ComputeDynamics`, que recibe nombres y valores de joints y devuelve `M`, `c`, `g` y `tau`.
 - `manipulator_gz_teleport`: plugin Gazebo para aplicar la solución articular como un salto instantáneo y mantenerla fija durante la captura.
 - `mcd.launch.py`: abre Gazebo e inicia el puente de estados, los nodos MCD y Jacobiano y RViz2.
 - `ik.launch.py`: abre la misma escena, ejecuta MCD, Jacobiano y MCI y verifica el resultado leído de Gazebo.
@@ -71,6 +73,30 @@ ros2 launch manipulator_mcd mcd.launch.py headless:=true
 ```
 
 RViz2 usa `mcd_world` como marco fijo y muestra solo los ejes calculados por el nodo MCD. Gazebo muestra el modelo articulado en el mundo `empty`, con el plano de suelo y la mesa de trabajo. El sistema `JointStatePublisher` de Gazebo publica los joints por Gazebo Transport; el puente local traduce esos estados a `/joint_states`.
+
+### Cálculo dinámico desde URDF
+
+Este nodo no inicia Gazebo, no lee `/joint_states` ni ordena movimiento. Al arrancar expande el URDF/Xacro seleccionado en `src/manipulator_dynamics/config/dynamics.yaml` y carga una vez masas, centros de masa, tensores de inercia, geometría y cadena articular. En cada solicitud evalúa CRBA y RNEA para los valores hipotéticos o medidos que envía el cliente. La gravedad del YAML está expresada en `base_link`; se puede usar esa gravedad configurada o indicar otra en la solicitud.
+
+Compila el workspace y arranca solo el servicio:
+
+```bash
+source "/ruta/a/ROS2Jazzy/ros2-linux/ros2-linux/setup.bash"
+export COLCON_PYTHON_EXECUTABLE=/usr/bin/python3
+cd repo/Ejercicios/13-Trabajo_Final/Gazebo
+colcon build
+source install/setup.bash
+ros2 launch manipulator_dynamics dynamics.launch.py
+```
+
+Para cambiar de brazo, edita `robot` en `src/manipulator_dynamics/config/dynamics.yaml` (`scara_rrp`, `ur5e` o `kinova_gen3`) y vuelve a lanzar. El servicio conserva el mismo orden de joints definido por la cadena base-efector; envía los nombres junto a los valores en radianes, m/s de coordenadas articulares o sus derivadas correspondientes (los joints prismáticos usan metros). Ejemplo UR5e en reposo, con gravedad configurada:
+
+```bash
+ros2 service call /manipulator/compute_dynamics manipulator_dynamics_interfaces/srv/ComputeDynamics \
+  "{joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint], position: [0.0, -1.57, 1.57, -1.57, -1.57, 0.0], velocity: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], acceleration: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], use_configured_gravity: true, gravity: [0.0, 0.0, 0.0]}"
+```
+
+La respuesta contiene `mass_matrix` como matriz `n×n` aplanada por filas (reconstruible con el orden de `joint_names`), y `coriolis`, `gravity` y `torque` como vectores de longitud `n`. `coriolis` agrupa los términos dependientes de velocidad, `gravity` los gravitatorios y `torque` es el resultado de RNEA para las posiciones, velocidades, aceleraciones y gravedad recibidas; verifica la relación `tau = M·q_ddot + c + g`. `position` usa radianes en joints de rotación y metros en joints prismáticos; `velocity` usa rad/s o m/s, y `acceleration` rad/s² o m/s². Este servicio solo evalúa magnitudes: no controla el robot. El modelo admite joints móviles únicamente en la cadena seleccionada y conserva las ramas fijas, como la herramienta; informa un error si encuentra una rama móvil que no pertenece a ella.
 
 ### Manipulación con el ratón
 

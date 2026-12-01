@@ -1,0 +1,15 @@
+string[] joint_names
+float64[] position
+float64[] velocity
+float64[] acceleration
+bool use_configured_gravity
+float64[3] gravity
+---
+bool success
+string message
+string[] joint_names
+uint32 dof
+float64[] mass_matrix
+float64[] coriolis
+float64[] gravity
+float64[] torque

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>manipulator_dynamics</name>
+  <version>0.1.0</version>
+  <description>Evaluación CRBA/RNEA de la dinámica del manipulador desde URDF.</description>
+  <maintainer email="wiki@example.com">Wiki Manipulator-Robot</maintainer>
+  <license>BSD-3-Clause</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <build_depend>manipulator_core</build_depend>
+  <build_depend>manipulator_mcd</build_depend>
+  <build_depend>manipulator_dynamics_interfaces</build_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>manipulator_core</exec_depend>
+  <exec_depend>manipulator_mcd</exec_depend>
+  <exec_depend>manipulator_dynamics_interfaces</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

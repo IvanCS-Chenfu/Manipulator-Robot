@@ -2,7 +2,7 @@
 <package format="3">
   <name>manipulator_core</name>
   <version>0.1.0</version>
-  <description>Representación y cálculo cinemático común desde URDF.</description>
+  <description>Representación y cálculo cinemático y dinámico común desde URDF.</description>
   <maintainer email="">Wiki Manipulator-Robot</maintainer>
   <license>BSD-3-Clause</license>
   <buildtool_depend>ament_python</buildtool_depend>
