@@ -91,6 +91,8 @@ class DynamicsResult:
     mass_matrix: np.ndarray
     coriolis: np.ndarray
     gravity: np.ndarray
+    damping_matrix: np.ndarray
+    damping: np.ndarray
     torque: np.ndarray
 
 
@@ -102,7 +104,18 @@ class RigidBodyDynamics:
         self.joint_names = self.graph.joint_names
         root = ET.fromstring(urdf_xml)
         links = {element.get("name", ""): element for element in root.findall("link")}
-        joints = [_joint_spec(element) for element in root.findall("joint")]
+        joint_elements = root.findall("joint")
+        joints = [_joint_spec(element) for element in joint_elements]
+        damping_by_name: dict[str, float] = {}
+        for element in joint_elements:
+            name = element.get("name", "")
+            dynamics = element.find("dynamics")
+            damping_text = dynamics.get("damping", "0") if dynamics is not None else "0"
+            damping = float(damping_text)
+            if not np.isfinite(damping) or damping < 0.0:
+                raise ValueError(f"Amortiguamiento no válido en el joint {name!r}")
+            damping_by_name[name] = damping
+        self.damping_matrix = np.diag([damping_by_name[name] for name in self.joint_names])
         children: dict[str, list] = {}
         for joint in joints:
             children.setdefault(joint.parent, []).append(joint)
@@ -233,5 +246,23 @@ class RigidBodyDynamics:
         mass = self._crba(q)
         gravity_torque = self._rnea(q, np.zeros_like(q), np.zeros_like(q), gravity_vector)
         velocity_torque = self._rnea(q, qd, np.zeros_like(q), gravity_vector) - gravity_torque
-        torque = self._rnea(q, qd, qdd, gravity_vector)
-        return DynamicsResult(self.joint_names, mass, velocity_torque, gravity_torque, torque)
+        damping = self.damping_matrix @ qd
+        torque = self._rnea(q, qd, qdd, gravity_vector) + damping
+        return DynamicsResult(
+            self.joint_names, mass, velocity_torque, gravity_torque,
+            self.damping_matrix.copy(), damping, torque)
+
+    def inverse_dynamics(self, positions: dict[str, float], velocities: dict[str, float],
+                         accelerations: dict[str, float],
+                         gravity: tuple[float, float, float] = (0.0, 0.0, -9.81)) -> np.ndarray:
+        """Devuelve solo el esfuerzo RNEA, sin construir las salidas CRBA/coriolis.
+
+        Es la ruta de tiempo real para controladores que únicamente necesitan tau.
+        El resultado incluye el amortiguamiento viscoso declarado en el URDF, igual
+        que ``compute(...).torque``.
+        """
+        q, qd, qdd = self._state_arrays(positions, velocities, accelerations)
+        gravity_vector = np.asarray(gravity, dtype=float)
+        if gravity_vector.shape != (3,) or not np.all(np.isfinite(gravity_vector)):
+            raise ValueError("gravity debe contener tres componentes finitas expresadas en base_link")
+        return self._rnea(q, qd, qdd, gravity_vector) + self.damping_matrix @ qd

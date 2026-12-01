@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>manipulator_cartesian_control</name>
+  <version>0.1.0</version>
+  <description>GUI cartesiano y seguimiento por torque a partir de un modelo URDF genérico.</description>
+  <maintainer email="wiki@example.com">Wiki Manipulator-Robot</maintainer>
+  <license>BSD-3-Clause</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
+  <exec_depend>python3-tk</exec_depend>
+  <exec_depend>manipulator_core</exec_depend>
+  <exec_depend>manipulator_mcd</exec_depend>
+  <exec_depend>manipulator_gz_joint_state_bridge</exec_depend>
+  <exec_depend>manipulator_gz_gravity</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
