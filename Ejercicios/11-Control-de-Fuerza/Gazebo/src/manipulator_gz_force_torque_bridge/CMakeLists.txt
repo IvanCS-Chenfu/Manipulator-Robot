@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.8)
+project(manipulator_gz_force_torque_bridge)
+
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(gz-transport13 REQUIRED)
+find_package(gz-msgs10 REQUIRED)
+
+add_executable(force_torque_bridge src/force_torque_bridge.cpp)
+target_compile_features(force_torque_bridge PRIVATE cxx_std_17)
+ament_target_dependencies(force_torque_bridge rclcpp geometry_msgs)
+target_link_libraries(force_torque_bridge gz-transport13::gz-transport13 gz-msgs10::gz-msgs10)
+install(TARGETS force_torque_bridge DESTINATION lib/${PROJECT_NAME})
+ament_package()

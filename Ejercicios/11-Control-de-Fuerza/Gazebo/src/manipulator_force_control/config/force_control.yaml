@@ -1,0 +1,73 @@
+robot: ur5e  # scara_rrp, ur5e o kinova_gen3
+include_table: true
+scene_pose: [0.45, 0.0, 0.76, 0.0, 0.0, 3.14159265359]
+gravity_base: [0.0, 0.0, -9.81]
+simulation_gravity: [0.0, 0.0, -9.81]
+table_height: 0.76
+table_bounds: [-0.55, 0.55, -0.35, 0.35]
+control_period: 0.005
+state_timeout: 0.3
+sensor_timeout: 0.4
+log_flush_period: 0.5
+max_force: 12.0
+force_ramp_duration: 0.75
+manual_linear_speed: 0.025
+manual_angular_speed: 0.20
+max_line_speed: 0.02
+contact_threshold: 0.25
+contact_loss_threshold: -0.35
+contact_height_tolerance: 0.03
+approach_clearance: 0.04
+seek_speed: 0.01
+approach_timeout: 20.0
+seek_timeout: 10.0
+position_tolerance: 0.004
+position_kp: [500.0, 500.0, 350.0]
+position_kd: [45.0, 45.0, 35.0]
+orientation_kp: [8.0, 8.0, 8.0]
+orientation_kd: [0.5, 0.5, 0.5]
+tangent_kp: [180.0, 180.0]
+tangent_kd: [24.0, 24.0]
+force_kp: 0.35
+force_ki: 1.5
+force_integral_limit: 3.0
+chains:
+  scara_rrp:
+    base_link: base_link
+    tip_link: tool_force_tip
+    sensor_frame_link: tool_force_tip
+    sensor_joint: tool_force_sensor_joint
+    tip_offset: [0.0, 0.0, -0.205]
+    base_link_pose: [0.45, 0.0, 1.16, 0.0, 0.0, 3.14159265359]
+    scene_pose: [0.45, 0.0, 0.56, 0.0, 0.0, 3.14159265359]
+    joints: [joint1, joint2, joint3]
+    initial_positions: [0.5, -1.0, 0.12]
+    gazebo_effort_signs: [1.0, 1.0, 1.0]
+    effort_limits: [100.0, 100.0, 300.0]
+    sensor_force_sign: 1.0
+  ur5e:
+    base_link: base_link
+    tip_link: tool_pusher_link
+    sensor_frame_link: tool_pusher_link
+    sensor_joint: tool_pusher_fixed_joint
+    tip_offset: [0.0, 0.0, 0.1]
+    base_link_pose: [0.45, 0.0, 0.76, 0.0, 0.0, 3.14159265359]
+    scene_pose: [0.45, 0.0, 0.76, 0.0, 0.0, 3.14159265359]
+    joints: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
+    initial_positions: [0.0, -1.57, 1.57, -1.57, -1.57, 0.0]
+    gazebo_effort_signs: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    effort_limits: [150.0, 150.0, 150.0, 28.0, 28.0, 28.0]
+    sensor_force_sign: 1.0
+  kinova_gen3:
+    base_link: base_link
+    tip_link: tool_pusher_link
+    sensor_frame_link: tool_pusher_link
+    sensor_joint: tool_pusher_fixed_joint
+    tip_offset: [0.0, 0.0, 0.1]
+    base_link_pose: [0.45, 0.0, 0.76, 0.0, 0.0, 3.14159265359]
+    scene_pose: [0.45, 0.0, 0.76, 0.0, 0.0, 3.14159265359]
+    joints: [joint_1, joint_2, joint_3, joint_4, joint_5, joint_6, joint_7]
+    initial_positions: [1.57, -0.35, 3.14, -2.0, 0.0, -1.0, 1.57]
+    gazebo_effort_signs: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    effort_limits: [39.0, 39.0, 39.0, 39.0, 9.0, 9.0, 9.0]
+    sensor_force_sign: 1.0
