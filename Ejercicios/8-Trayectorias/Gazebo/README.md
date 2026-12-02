@@ -24,11 +24,37 @@ source install/setup.bash
 
 En el repositorio de este proyecto, el workspace del Trabajo Final está en `../13-Trabajo_Final/Gazebo`. Las rutas de setup deben sustituirse por las rutas de instalación disponibles en el equipo.
 
+Para comparar el mismo controlador con Pinocchio, instala la dependencia y compila también el workspace del apartado 12. Carga ambos overlays antes de este workspace; el script exporta la ruta del wheel Python de Pinocchio:
+
+```bash
+# Ejecuta esta secuencia desde la raíz de 8-Trayectorias/Gazebo.
+cd ../../13-Trabajo_Final/Gazebo
+colcon build
+source install/setup.bash
+cd ../../12-Pinocchio/Gazebo
+bash install_pinocchio.sh
+colcon build
+source install/setup.bash
+source setup_pinocchio_env.sh
+cd ../../8-Trayectorias/Gazebo
+colcon build --merge-install
+source install/setup.bash
+```
+
 ## Ejecución
 
 ```bash
 ros2 launch manipulator_joint_trajectory trajectory.launch.py robot:=ur5e
 ```
+
+El backend predeterminado es el propio (`dynamics_backend: own`). Para usar Pinocchio con la misma ley computed-torque, ganancias, escena y consigna, inicia la misma aplicación con `backend:=pinocchio`. También se puede elegir en `trajectory.yaml`; el argumento de launch tiene prioridad. El backend se guarda en cada fila del CSV y en su nombre de archivo (`own` o `pinocchio`). Para una comparación controlada, reinicia la escena entre variantes y publica el mismo destino `[duración, q_f...]` en `/manipulator/trajectory/joint_target` una vez que haya estado articular:
+
+```bash
+ros2 topic pub --once /manipulator/trajectory/joint_target std_msgs/msg/Float64MultiArray \
+  "{data: [3.0, 0.3, -1.2, 1.0, -1.2, -1.4, 0.2]}"
+```
+
+Ese ejemplo es para UR5e y usa el orden de joints de `trajectory.yaml`; la primera componente es la duración en segundos y las seis restantes son posiciones objetivo en radianes. Para SCARA o Gen3 publica un valor de duración más un destino por cada joint. Compara los CSV de ambas ejecuciones, incluidos error articular, torque aplicado, saturaciones y tiempos de dinámica. La serie de tiempos depende también de carga del sistema, versión de Python y compilación, así que debe interpretarse junto a seguimiento y comandos.
 
 El argumento `robot` admite `scara_rrp`, `ur5e` y `kinova_gen3`. `headless:=true` oculta la ventana de Gazebo y `gui:=false` oculta la GUI de control; ambos valores son útiles para una ejecución automatizada. La configuración de escena, postura inicial, ganancias, signos de esfuerzo y tópicos está en `src/manipulator_joint_trajectory/config/trajectory.yaml`.
 

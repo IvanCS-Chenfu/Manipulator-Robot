@@ -16,12 +16,14 @@ from std_msgs.msg import Empty, Float64MultiArray, String
 from trajectory_msgs.msg import JointTrajectory
 
 from manipulator_core.dynamics import RigidBodyDynamics
+from manipulator_core.pinocchio_dynamics import PinocchioRigidBodyDynamics
 
 
 class JointTorqueController(Node):
     def __init__(self) -> None:
         super().__init__("joint_torque_controller")
         self.declare_parameter("robot", "ur5e")
+        self.declare_parameter("dynamics_backend", "own")
         self.declare_parameter("robot_description", "")
         self.declare_parameter("base_link", "")
         self.declare_parameter("tip_link", "")
@@ -48,7 +50,14 @@ class JointTorqueController(Node):
         tip_link = str(self.get_parameter("tip_link").value)
         if not robot_description or not base_link or not tip_link:
             raise RuntimeError("Se requieren robot_description, base_link y tip_link")
-        self.model = RigidBodyDynamics(robot_description, base_link, tip_link)
+        self.dynamics_backend = str(self.get_parameter("dynamics_backend").value)
+        backend_types = {
+            "own": RigidBodyDynamics,
+            "pinocchio": PinocchioRigidBodyDynamics,
+        }
+        if self.dynamics_backend not in backend_types:
+            raise ValueError("dynamics_backend debe ser 'own' o 'pinocchio'")
+        self.model = backend_types[self.dynamics_backend](robot_description, base_link, tip_link)
         self.joint_names = tuple(str(v) for v in self.get_parameter("joint_names").value)
         self.joint_types = tuple(str(v) for v in self.get_parameter("joint_types").value)
         if tuple(self.model.joint_names) != self.joint_names:
@@ -104,7 +113,7 @@ class JointTorqueController(Node):
         log_path.parent.mkdir(parents=True, exist_ok=True)
         self.log_stream = log_path.open("w", newline="", encoding="utf-8")
         self.writer = csv.writer(self.log_stream)
-        columns = ["time_wall_s", "mode"]
+        columns = ["time_wall_s", "mode", "dynamics_backend"]
         columns.extend(("state_age_s", "state_source_age_s", "state_interval_s",
                         "reference_age_s", "reference_interval_s", "control_interval_s",
                         "inverse_dynamics_ms", "inverse_dynamics_cpu_ms"))
@@ -122,7 +131,8 @@ class JointTorqueController(Node):
         self.timer = self.create_timer(
             period, self._control_step, clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.get_logger().info(
-            f"Control computed-torque listo para {self.get_parameter('robot').value}: "
+            f"Control computed-torque listo para {self.get_parameter('robot').value} "
+            f"con backend {self.dynamics_backend}: "
             f"{', '.join(self.joint_names)}; registro={log_path}")
 
     def _vector_parameter(self, name: str, expected: int) -> np.ndarray:
@@ -288,7 +298,8 @@ class JointTorqueController(Node):
                                   time.monotonic() <= self.log_until_wall)
         if not log_active:
             return
-        row = [f"{now.nanoseconds * 1e-9:.9f}", "seguimiento" if tracking else "sostén"]
+        row = [f"{now.nanoseconds * 1e-9:.9f}",
+               "seguimiento" if tracking else "sostén", self.dynamics_backend]
         state_source_age = (-1.0 if self.state_source_stamp is None else
                             now.nanoseconds * 1e-9 - self.state_source_stamp)
         diagnostic_values = (

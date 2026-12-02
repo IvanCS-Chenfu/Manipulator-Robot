@@ -12,6 +12,7 @@ from launch.actions import DeclareLaunchArgument, ExecuteProcess, OpaqueFunction
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from manipulator_core.dynamics import RigidBodyDynamics
+from manipulator_core.pinocchio_dynamics import PinocchioRigidBodyDynamics
 
 
 def _find_mcd_share():
@@ -58,6 +59,10 @@ def _launch_nodes(context):
     package_share = Path(get_package_share_directory("manipulator_joint_trajectory"))
     config_path = Path(LaunchConfiguration("config").perform(context)).resolve()
     config = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
+    backend_argument = LaunchConfiguration("backend").perform(context).strip()
+    dynamics_backend = backend_argument or str(config.get("dynamics_backend", "own"))
+    if dynamics_backend not in {"own", "pinocchio"}:
+        raise RuntimeError("backend debe ser own o pinocchio")
     robot_argument = LaunchConfiguration("robot").perform(context).strip()
     robot = robot_argument or str(config.get("robot", "ur5e"))
     chains = config.get("chains", {})
@@ -83,7 +88,9 @@ def _launch_nodes(context):
     description = expanded_urdf(mcd_share, robot)
     scene_config = dict(config)
     scene_config["robot"] = robot
-    model = RigidBodyDynamics(description, str(chain["base_link"]), str(chain["tip_link"]))
+    backend_type = (RigidBodyDynamics if dynamics_backend == "own"
+                    else PinocchioRigidBodyDynamics)
+    model = backend_type(description, str(chain["base_link"]), str(chain["tip_link"]))
     if tuple(model.joint_names) != tuple(joint_names):
         raise RuntimeError(
             f"El orden de joints de {robot} en trajectory.yaml no coincide con el URDF: "
@@ -92,7 +99,7 @@ def _launch_nodes(context):
     q0 = dict(zip(joint_names, initial_positions))
     zeros = {name: 0.0 for name in joint_names}
     gravity = tuple(float(value) for value in config.get("gravity_base", [0.0, 0.0, -9.81]))
-    initial_torque = model.compute(q0, zeros, zeros, gravity).torque
+    initial_torque = model.inverse_dynamics(q0, zeros, zeros, gravity)
     initial_efforts = [float(tau) * sign for tau, sign in zip(initial_torque, effort_signs)]
 
     partition = f"TRAJ_{robot}_{uuid.uuid4().hex[:8]}"
@@ -121,7 +128,7 @@ def _launch_nodes(context):
 
     log_stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     log_file = str(Path("/tmp/manipulator_robot") /
-                   f"joint_trajectory_{robot}_{log_stamp}.csv")
+                   f"joint_trajectory_{robot}_{dynamics_backend}_{log_stamp}.csv")
     common_topics = {
         "joint_state_topic": str(config.get("joint_state_topic", "/joint_states")),
         "reference_topic": str(config.get("reference_topic", "/manipulator/trajectory/reference")),
@@ -135,6 +142,7 @@ def _launch_nodes(context):
     }]
     controller_parameters = [{
         "robot": robot,
+        "dynamics_backend": dynamics_backend,
         "robot_description": description,
         "base_link": str(chain["base_link"]),
         "tip_link": str(chain["tip_link"]),
@@ -230,6 +238,8 @@ def generate_launch_description():
             description="Configuración de escena, robots y ganancias articulares"),
         DeclareLaunchArgument("robot", default_value="",
                               description="scara_rrp, ur5e o kinova_gen3"),
+        DeclareLaunchArgument("backend", default_value="",
+                              description="own o pinocchio; vacío usa dynamics_backend de la configuración"),
         DeclareLaunchArgument("headless", default_value="false",
                               description="Ejecutar Gazebo sin interfaz gráfica"),
         DeclareLaunchArgument("gui", default_value="true",

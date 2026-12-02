@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-labelledby="title desc">
+  <title id="title">Alinear marcos antes de comparar Jacobianos</title>
+  <desc id="desc">Un Jacobiano expresado en el marco root se rota al marco base_link antes de compararlo con el núcleo propio.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="470" rx="18" fill="#f8fafc"/>
+  <text x="38" y="48" font-family="sans-serif" font-size="25" font-weight="700" fill="#0f172a">Mismo efector, distinta base de expresión</text>
+  <text x="38" y="80" font-family="sans-serif" font-size="16" fill="#475569">La pose coincide; las componentes del Jacobiano no se pueden restar hasta expresar ambas en la misma base.</text>
+
+  <line x1="94" y1="340" x2="94" y2="165" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <line x1="94" y1="340" x2="260" y2="340" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <text x="68" y="157" font-family="sans-serif" font-size="19" font-weight="700" fill="#2563eb">Yroot</text>
+  <text x="266" y="347" font-family="sans-serif" font-size="19" font-weight="700" fill="#2563eb">Xroot</text>
+  <text x="69" y="371" font-family="sans-serif" font-size="18" font-weight="700" fill="#2563eb">root</text>
+
+  <circle cx="225" cy="285" r="7" fill="#ea580c"/>
+  <line x1="225" y1="285" x2="315" y2="233" stroke="#ea580c" stroke-width="4" marker-end="url(#arrow-orange)"/>
+  <line x1="225" y1="285" x2="277" y2="375" stroke="#ea580c" stroke-width="4" marker-end="url(#arrow-orange)"/>
+  <text x="307" y="228" font-family="sans-serif" font-size="18" font-weight="700" fill="#ea580c">Ybase</text>
+  <text x="281" y="394" font-family="sans-serif" font-size="18" font-weight="700" fill="#ea580c">Xbase</text>
+  <text x="198" y="314" font-family="sans-serif" font-size="17" font-weight="700" fill="#ea580c">base_link</text>
+
+  <line x1="225" y1="285" x2="486" y2="150" stroke="#475569" stroke-width="3" stroke-dasharray="9 8" marker-end="url(#arrow-gray)"/>
+  <circle cx="486" cy="150" r="9" fill="#0f172a"/>
+  <text x="500" y="148" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">tool0</text>
+  <text x="360" y="245" font-family="sans-serif" font-size="15" fill="#475569">misma velocidad física</text>
+
+  <line x1="552" y1="116" x2="552" y2="395" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="588" y="150" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">Comparación incorrecta</text>
+  <text x="588" y="184" font-family="monospace" font-size="17" fill="#b91c1c">J propio(base_link) − J Pin(root)</text>
+  <text x="588" y="222" font-family="sans-serif" font-size="15" fill="#475569">La orientación de los ejes cambia</text>
+  <text x="588" y="243" font-family="sans-serif" font-size="15" fill="#475569">los componentes, aunque la pose coincida.</text>
+
+  <text x="588" y="294" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">Antes de restar</text>
+  <text x="588" y="329" font-family="monospace" font-size="16" fill="#0f172a">Jbase = diag(Rᵀ, Rᵀ) Jroot</text>
+  <text x="588" y="360" font-family="sans-serif" font-size="15" fill="#475569">Después, ordenar las columnas por nombre</text>
+  <text x="588" y="381" font-family="sans-serif" font-size="15" fill="#475569">de articulación y comparar las mismas filas.</text>
+</svg>

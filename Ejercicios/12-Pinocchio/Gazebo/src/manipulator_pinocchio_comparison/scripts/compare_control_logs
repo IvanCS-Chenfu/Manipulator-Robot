@@ -1,0 +1,2 @@
+#!/bin/bash
+exec /usr/bin/python3 -m manipulator_pinocchio_comparison.compare_control_logs "$@"

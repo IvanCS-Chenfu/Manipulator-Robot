@@ -1,4 +1,5 @@
 robot: ur5e  # scara_rrp, ur5e o kinova_gen3
+dynamics_backend: own  # own o pinocchio; el argumento backend:= puede sobrescribirlo
 base_pose: [0.45, 0.0, 0.76, 0.0, 0.0, 3.14159265359]
 include_table: false
 gravity_base: [0.0, 0.0, -9.81]

@@ -1,0 +1,20 @@
+robots: [scara_rrp, ur5e, kinova_gen3]
+gravity_base: [0.0, 0.0, -9.81]
+samples: 20
+seed: 20261202
+sampling:
+  continuous_position_rad: [-3.141592653589793, 3.141592653589793]
+  revolute_velocity_rad_s: [-1.0, 1.0]
+  prismatic_velocity_m_s: [-0.2, 0.2]
+  revolute_acceleration_rad_s2: [-2.0, 2.0]
+  prismatic_acceleration_m_s2: [-0.4, 0.4]
+  bounded_position_margin_fraction: 0.05
+tolerances:
+  position_m: {absolute: 1.0e-10, relative: 1.0e-8}
+  orientation_rad: {absolute: 1.0e-8, relative: 0.0}
+  jacobian_linear: {absolute: 1.0e-8, relative: 1.0e-8}
+  jacobian_angular: {absolute: 1.0e-8, relative: 1.0e-8}
+  mass_matrix: {absolute: 1.0e-8, relative: 1.0e-8}
+  coriolis_vector: {absolute: 1.0e-8, relative: 1.0e-8}
+  gravity_vector: {absolute: 1.0e-8, relative: 1.0e-8}
+  inverse_dynamics: {absolute: 1.0e-8, relative: 1.0e-8}
